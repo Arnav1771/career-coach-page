@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Engineer Career Coach — India Market Analysis</title>
+    <meta name="description" content="AI/ML job market trends for Generative AI Engineer roles in India (Bengaluru). Skill gap analysis, training plan, and learning roadmap based on real job postings and reports from Dec 2026.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 100%;
+            padding: 0;
+        }
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid #334155;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-bottom: 0.75rem;
+        }
+        .profile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #0ea5e9;
+            color: #ffffff;
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        /* Sections */
+        section {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        section:last-child {
+            padding-bottom: 4rem;
+        }
+        h2 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        h2 .icon {
+            color: #0ea5e9;
+        }
+        .section-divider {
+            border: none;
+            border-top: 1px solid #334155;
+            margin: 2rem 0;
+        }
+        /* Cards */
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1rem;
+            color: #f8fafc;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        .card p {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-bottom: 0.75rem;
+        }
+        /* Stat grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .stat {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+        }
+        .stat .value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0ea5e9;
+        }
+        .stat .label {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        /* Skill table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+        th {
+            text-align: left;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid #334155;
+            font-weight: 600;
+        }
+        td {
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid #334155;
+            font-size: 0.875rem;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .skill-name {
+            font-weight: 600;
+            color: #f8fafc;
+        }
+        .match-yes { color: #22c55e; }
+        .match-no { color: #ef4444; }
+        .match-partial { color: #eab308; }
+        .market-share {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        /* Citation */
+        .cite {
+            font-size: 0.7rem;
+            color: #64748b;
+            font-style: italic;
+        }
+        .source-link {
+            color: #0ea5e9;
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+        .source-link:hover { text-decoration: underline; }
+        /* Training plan */
+        .training-item {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .training-item h4 {
+            font-size: 0.9rem;
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .week-badge {
+            background: #0ea5e9;
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+        .training-meta {
+            display: flex;
+            gap: 0.75rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .training-meta span {
+            background: #1e293b;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            border: 1px solid #334155;
+        }
+        .training-desc {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-bottom: 0.75rem;
+        }
+        .training-links {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .link-btn {
+            display: inline-block;
+            background: #0ea5e9;
+            color: #000;
+            text-decoration: none;
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+        .link-btn:hover { background: #0284c7; }
+        .link-btn.video { background: #10b981; color: #000; }
+        .link-btn.video:hover { background: #059669; }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .checkbox-row input[type="checkbox"] {
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: #22c55e;
+        }
+        .checkbox-row label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+        /* Progress */
+        .progress-container {
+            background: #1e293b;
+            border-radius: 0.5rem;
+            height: 0.5rem;
+            width: 100%;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        .progress-bar {
+            background: #22c55e;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .progress-text {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+        /* Footer */
+        footer {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2rem 1rem 3rem;
+            border-top: 1px solid #334155;
+        }
+        footer p {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+        .disclaimer {
+            font-size: 0.7rem;
+            color: #64748b;
+            border-top: 1px solid #334155;
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        /* Mobile optimizations */
+        @media (max-width: 640px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            header { padding: 1rem; }
+            section { padding: 1.5rem 1rem; }
+            h1 { font-size: 1.1rem; }
+            table { font-size: 0.8rem; }
+            th, td { padding: 0.4rem 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🎯 GenAI Engineer Career Coach — India (Bengaluru)</h1>
+            <div class="subtitle">Market analysis, skill gap report &amp; 12-week training plan based on real job postings &amp; reports (Dec 2026)</div>
+            <div class="profile-badge">Target Role: Generative AI / Agentic AI Engineer &nbsp;|&nbsp; Location: Bengaluru, India &nbsp;|&nbsp; Plan: 12 weeks, ~10 hrs/week</div>
+        </div>
+    </header>
+
+    <section>
+        <h2><span class="icon">📊</span>Key Market Trends</h2>
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="value">281</div>
+                <div class="label">GenAI job openings in Bengaluru (Dec 2026)</div>
+            </div>
+            <div class="stat">
+                <div class="value">26.5%</div>
+                <div class="label">of tech postings in India ask for AI skills</div>
+            </div>
+            <div class="stat">
+                <div class="value">28.6%</div>
+                <div class="label">of Bengaluru tech postings require AI skills</div>
+            </div>
+            <div class="stat">
+                <div class="value">9%</div>
+                <div class="label">of GenAI listings open to 0–1 years experience</div>
+            </div>
+            <div class="stat">
+                <div class="value">30%</div>
+                <div class="label">of India's AI Engineer jobs are in Bengaluru</div>
+            </div>
+            <div class="stat">
+                <div class="value">₹7.5–17.6 LPA</div>
+                <div class="label">GenAI / AI Engineer typical pay (1–6 yrs)</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>What the Data Says</h3>
+            <p><strong>Market size:</strong> 7,060 active Generative AI listings across India (Jobspiq, Dec 2026), with Bengaluru accounting for ~40% (2,840 jobs). Skillenai indexed 17 GenAI Engineer postings in Bengaluru over the last 90 days.</p>
+            <p><strong>Experience barrier:</strong> Only ~9% of GenAI listings are open to 0–1 years experience; 42% ask for 5–8 years. This is not an entry-level market — you need to build proof of work.</p>
+            <p><strong>Remote/hybrid:</strong> Only ~6–8% of GenAI roles are fully remote; 17–18% hybrid. Most are on-site in Bengaluru, Hyderabad, Pune, Delhi NCR.</p>
+            <p><strong>Who's hiring:</strong> Consulting firms (Accenture ~60, Deloitte ~52) hire the most AI Engineer roles, followed by product companies. EY, Capgemini, Databricks, Stripe, Meta, Uber, PayPal, Adyen are actively hiring for agentic AI roles.</p>
+            <div class="cite">
+                Sources: <a href="https://thegenioprep.com/jobs/generative-ai-jobs-in-bengaluru" class="source-link" target="_blank">GenioPrep — GenAI Jobs in Bengaluru (Dec 2026)</a> • <a href="https://jobspiq.in/skills/generative-ai" class="source-link" target="_blank">Jobspiq — Generative AI Jobs in India</a> • <a href="https://skillenai.com/data/role/genai-engineer/bengaluru" class="source-link" target="_blank">Skillenai — GenAI Engineer Bengaluru Insights</a> • <a href="https://hyrezy.com/reports/genai-skills-india-2026" class="source-link" target="_blank">HyrEzy — GenAI Skills India 2026</a> • <a href="https://peoplelogic.in/newsletter/india-ai-ml-talent-hiring-trends" class="source-link" target="_blank">PeopleLogic — AI/ML Talent India 2026</a> • <a href="https://www.3ranga.com/blog/ai-engineer-jobs-india-2026" class="source-link" target="_blank">3ranga — AI Engineer Jobs India 2026</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2><span class="icon">🎯</span>In-Demand Skills (Ranked)</h2>
+        <p>Ranked by frequency in Bengaluru GenAI job postings. Your status based on your profile: Python, TypeScript, JavaScript, R, SQL, PyTorch, TensorFlow, HuggingFace, LangGraph, MCP, FastAPI, Flask, GCP, PostgreSQL, MySQL, Docker, Git, Linux.</p>
+        <table>
+            <thead>
+                <tr><th>#</th><th>Skill</th><th>Posting Share</th><th>Your Status</th><th>Gap</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td class="skill-name">Python</td><td class="market-share">100% (17/17 postings)</td><td class="match-yes">✅ Have</td><td class="match-yes">None</td></tr>
+                <tr><td>2</td><td class="skill-name">LangChain</td><td class="market-share">64.7% (11/17)</td><td class="match-no">❌ Not listed</td><td class="match-partial">Learn</td></tr>
+                <tr><td>3</td><td class="skill-name">Embeddings</td><td class="market-share">58.8% (10/17)</td><td class="match-yes">✅ Have (HuggingFace)</td><td class="match-yes">None</td></tr>
+                <tr><td>4</td><td class="skill-name">Vector Databases</td><td class="market-share">52.9% (9/17)</td><td class="match-no">❌ Not listed</td><td class="match-partial">Learn</td></tr>
+                <tr><td>5</td><td class="skill-name">Git</td><td class="market-share">52.9% (9/17)</td><td class="match-yes">✅ Have</td><td class="match-yes">None</td></tr>
+                <tr><td>6</td><td class="skill-name">RAG (Retrieval-Augmented Generation)</td><td class="market-share">47.1% (8/17)</td><td class="match-partial">⚠️ Partial</td><td class="match-partial">Deepen</td></tr>
+                <tr><td>7</td><td class="skill-name">CI/CD</td><td class="market-share">41.2% (7/17)</td><td class="match-no">❌ Not listed</td><td class="match-partial">Learn</td></tr>
+                <tr><td>8</td><td class="skill-name">REST APIs</td><td class="market-share">41.2% (7/17)</td><td class="match-yes">✅ Have (FastAPI/Flask)</td><td class="match-yes">None</td></tr>
+                <tr><td>9</td><td class="skill-name">Prompt Engineering</td><td class="market-share">41.2% (7/17)</td><td class="match-yes">✅ Have (implied)</td><td class="match-yes">None</td></tr>
+                <tr><td>10</td><td class="skill-name">LangGraph</td><td class="market-share">35.3% (6/17)</td><td class="match-yes">✅ Have</td><td class="match-yes">None</td></tr>
+                <tr><td>11</td><td class="skill-name">Agentic AI</td><td class="market-share">26% (GenioPrep)</td><td class="match-yes">✅ Have</td><td class="match-yes">None</td></tr>
+                <tr><td>12</td><td class="skill-name">SQL</td><td class="market-share">24% (GenioPrep)</td><td class="match-yes">✅ Have</td><td class="match-yes">None</td></tr>
+                <tr><td>13</td><td class="skill-name">MCP (Model Context Protocol)</td><td class="market-share">Emerging (Capgemini, EY postings)</td><td class="match-yes">✅ Have</td><td class="match-yes">None</td></tr>
+                <tr><td>14</td><td class="skill-name">AWS / Azure</td><td class="market-share">High (multi-cloud required)</td><td class="match-no">❌ GCP only</td><td class="match-partial">Learn</td></tr>
+                <tr><td>15</td><td class="skill-name">Kubernetes</td><td class="market-share">High (cloud deployment)</td><td class="match-no">❌ Not listed</td><td class="match-partial">Learn</td></tr>
+            </tbody>
+        </table>
+        <div class="cite">
+            Sources: <a href="https://skillenai.com/data/role/genai-engineer/bengaluru" class="source-link" target="_blank">Skillenai — GenAI Engineer Bengaluru Skills</a> • <a href="https://thegenioprep.com/jobs/generative-ai-jobs-in-bengaluru" class="source-link" target="_blank">GenioPrep — GenAI Jobs Bengaluru</a> • <a href="https://hyrezy.com/reports/genai-skills-india-2026" class="source-link" target="_blank">HyrEzy — GenAI Skills India 2026</a> • <a href="https://careers.capgemini.com/job/Bangalore-Agentic-AI-Lead/1460993933" class="source-link" target="_blank">Capgemini Agentic AI Lead JD</a> • <a href="https://careers.cognizant.com/india-en/jobs/00067116281/ai-engineer-python-langchain-langgraph-agentic-ai-api-llms" class="source-link" target="_blank">Cognizant AI Engineer JD</a> • <a href="https://jobs.appliedmaterials.com/job/bengaluru/senior-ai-engineer-agentic-ai/95/101025971776" class="source-link" target="_blank">Applied Materials Senior AI Engineer JD</a>
+        </div>
+    </section>
+
+    <section>
+        <h2><span class="icon">⚠️</span>Skill Gap Analysis</h2>
+        <div class="card">
+            <h3>Critical Gaps (Address First)</h3>
+            <ul style="margin-left: 1rem; margin-top: 0.5rem; color: #cbd5e1;">
+                <li><strong>LangChain</strong> — 64.7% of postings require it; you have LangGraph but not LangChain. Learn LCEL, chains, retrievers, output parsers.</li>
+                <li><strong>Vector Databases</strong> — 52.9% require Pinecone/Weaviate/Qdrant/pgvector. You have PostgreSQL but not vector extensions.</li>
+                <li><strong>AWS or Azure</strong> — You have GCP only; most enterprise deployments are multi-cloud.</li>
+                <li><strong>CI/CD for AI (LLMOps)</strong> — 41.2% require CI/CD; you have Git/Docker but not GitHub Actions/Azure DevOps for AI pipelines.</li>
+                <li><strong>Kubernetes</strong> — Required for production AI deployment; not in your stack.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Your Competitive Advantages</h3>
+            <ul style="margin-left: 1rem; margin-top: 0.5rem; color: #cbd5e1;">
+                <li><strong>LangGraph</strong> — You have it; 35.3% of postings require it. Fewer candidates have this than LangChain.</li>
+                <li><strong>MCP</strong> — You have Model Context Protocol experience; emerging requirement in Capgemini, EY postings.</li>
+                <li><strong>PyTorch + TensorFlow</strong> — Deep ML foundation beyond just LLM API wrappers.</li>
+                <li><strong>Research background</strong> — Hiroshima University AI research gives you credibility on the "research engineer" track.</li>
+                <li><strong>Full-stack AI</strong> — Python + TypeScript + FastAPI means you can build end-to-end, not just notebooks.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2><span class="icon">📅</span>12-Week Training Plan (~10 hrs/week)</h2>
+        <p>Learning order: fill critical gaps first, then build proof-of-work projects. All video links are free YouTube resources from real channels.</p>
+        <div id="progress-container">
+            <div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
+            <div class="progress-text" id="progress-text">0% complete (0/12 modules)</div>
+        </div>
+
+        <div class="training-item" id="item-1">
+            <h4><span class="week-badge">Week 1</span> LangChain Fundamentals</h4>
+            <div class="training-meta">
+                <span>📺 2 hrs</span>
+                <span>🟢 Beginner</span>
+                <span>📝 Build a RAG chatbot</span>
+            </div>
+            <div class="training-desc">Learn LCEL, chains, retrievers, output parsers, and how to chain LLM calls. This is the #1 requested skill (64.7% of postings) that you don't have.</div>
+            <div class="training-links">
+                <a href="https://www.youtube.com/watch?v=J3waghiYcd8" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
+                <a href="https://python.langchain.com/docs/tutorials/" class="link-btn" target="_blank" rel="noopener">📖 Docs</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-1" onchange="updateProgress()">
+                <label for="cb-1">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-1"></div></div>
+            <div class="progress-text" id="pt-1">0%</div>
+        </div>
+
+        <div class="training-item" id="item-2">
+            <h4><span class="week-badge">Week 2</span> Vector Databases & RAG</h4>
+            <div class="training-meta">
+                <span>📺 2 hrs</span>
+                <span>🟢 Beginner</span>
+                <span>📝 Build a document Q&A bot</span>
+            </div>
+            <div class="training-desc">Pinecone, Weaviate, pgvector, ChromaDB. Embeddings, chunking, hybrid search, re-ranking. 52.9% of postings require vector DBs.</div>
+            <div class="training-links">
+                <a href="https://www.youtube.com/watch?v=GTFU8iRar4o" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
+                <a href="https://docs.pinecone.io" class="link-btn" target="_blank" rel="noopener">📖 Pinecone Docs</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-2" onchange="updateProgress()">
+                <label for="cb-2">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-2"></div></div>
+            <div class="progress-text" id="pt-2">0%</div>
+        </div>
+
+        <div class="training-item" id="item-3">
+            <h4><span class="week-badge">Week 3</span> Advanced RAG & Agentic RAG</h4>
+            <div class="training-meta">
+                <span>📺 2 hrs</span>
+                <span>🟡 Intermediate</span>
+                <span>📝 Build multi-hop RAG with reranking</span>
+            </div>
+            <div class="training-desc">Query routing, re-ranking, hybrid search, agentic RAG with LangGraph state graphs. 47.1% of postings require RAG.</div>
+            <div class="training-links">
+                <a href="https://www.youtube.com/watch?v=Z0q8K4pp3v0" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
+                <a href="https://python.langchain.com/docs/tutorials/rag/" class="link-btn" target="_blank" rel="noopener">📖 Docs</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-3" onchange="updateProgress()">
+                <label for="cb-3">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-3"></div></div>
+            <div class="progress-text" id="pt-3">0%</div>
+        </div>
+
+        <div class="training-item" id="item-4">
+            <h4><span class="week-badge">Week 4</span> LangGraph Multi-Agent Systems</h4>
+            <div class="training-meta">
+                <span>📺 3 hrs</span>
+                <span>🟡 Intermediate</span>
+                <span>📝 Build a supervisor multi-agent</span>
+            </div>
+            <div class="training-desc">State graphs, checkpointers, interrupts (human-in-the-loop), supervisor patterns, conditional edges. You have LangGraph — deepen it.</div>
+            <div class="training-links">
+                <a href="https://www.youtube.com/watch?v=50Z3A7hM33g" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
+                <a href="https://langchain-ai.github.io/langgraph/" class="link-btn" target="_blank" rel="noopener">📖 Docs</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-4" onchange="updateProgress()">
+                <label for="cb-4">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-4"></div></div>
+            <div class="progress-text" id="pt-4">0%</div>
+        </div>
+
+        <div class="training-item" id="item-5">
+            <h4><span class="week-badge">Week 5</span> AWS or Azure Cloud for AI</h4>
+            <div class="training-meta">
+                <span>📺 3 hrs</span>
+                <span>🟢 Beginner</span>
+                <span>📝 Deploy a FastAPI + LangGraph app</span>
+            </div>
+            <div class="training-desc">You have GCP only; enterprise jobs need AWS/Azure. Learn SageMaker/Bedrock (AWS) or Azure AI Foundry. Deploy your LangGraph agent.</div>
+            <div class="training-links">
+                <a href="https://www.youtube.com/watch?v=NYJyLVdIrnA" class="link-btn video" target="_blank" rel="noopener">📺 AWS Bedrock</a>
+                <a href="https://aws.amazon.com/bedrock/" class="link-btn" target="_blank" rel="noopener">📖 AWS Bedrock</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-5" onchange="updateProgress()">
+                <label for="cb-5">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-5"></div></div>
+            <div class="progress-text" id="pt-5">0%</div>
+        </div>
+
+        <div class="training-item" id="item-6">
+            <h4><span class="week-badge">Week 6</span> CI/CD & LLMOps for AI</h4>
+            <div class="training-meta">
+                <span>📺 2 hrs</span>
+                <span>🟡 Intermediate</span>
+                <span>📝 GitHub Actions pipeline for agent</span>
+            </div>
+            <div class="training-desc">GitHub Actions, automated evals, model versioning, canary rollout. 41.2% of postings require CI/CD. You have Git/Docker — add pipelines.</div>
+            <div class="training-links">
+                <a href="https://www.youtube.com/watch?v=R8_veQiYpT4" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
+                <a href="https://docs.github.com/en/actions" class="link-btn" target="_blank" rel="noopener">📖 GitHub Actions</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-6" onchange="updateProgress()">
+                <label for="cb-6">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-6"></div></div>
+            <div class="progress-text" id="pt-6">0%</div>
+        </div>
+
+        <div class="training-item" id="item-7">
+            <h4><span class="week-badge">Week 7</span> Kubernetes for AI Deployment</h4>
+            <div class="training-meta">
+                <span>📺 3 hrs</span>
+                <span>🟡 Intermediate</span>
+                <span>📝 Deploy agent to K8s cluster</span>
+            </div>
+            <div class="training-desc">Containerize LangGraph apps, deploy to K8s, configure autoscaling, resource limits for GPU/CPU workloads.</div>
+            <div class="training-links">
+                <a href="https://www.youtube.com/watch?v=X48VuDVv0do" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
+                <a href="https://kubernetes.io/docs/tutorials/" class="link-btn" target="_blank" rel="noopener">📖 K8s Docs</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-7" onchange="updateProgress()">
+                <label for="cb-7">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-7"></div></div>
+            <div class="progress-text" id="pt-7">0%</div>
+        </div>
+
+        <div class="training-item" id="item-8">
+            <h4><span class="week-badge">Week 8</span> Model Evaluation & Observability</h4>
+            <div class="training-meta">
+                <span>📺 2 hrs</span>
+                <span>🟡 Intermediate</span>
+                <span>📝 Build eval dataset + LangSmith</span>
+            </div>
+            <div class="training-desc">LangSmith, LLM-as-judge, golden datasets, hallucination detection, tracing. Critical for production agent roles.</div>
+            <div class="training-links">
+                <a href="https://www.youtube.com/watch?v=qL4bB5x6V8c" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
+                <a href="https://smith.langchain.com/" class="link-btn" target="_blank" rel="noopener">📖 LangSmith</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-8" onchange="updateProgress()">
+                <label for="cb-8">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-8"></div></div>
+            <div class="progress-text" id="pt-8">0%</div>
+        </div>
+
+        <div class="training-item" id="item-9">
+            <h4><span class="week-badge">Week 9</span> MCP Server Development</h4>
+            <div class="training-meta">
+                <span>📺 2 hrs</span>
+                <span>🟡 Intermediate</span>
+                <span>📝 Build a custom MCP server</span>
+            </div>
+            <div class="training-desc">You have MCP knowledge — build an actual MCP server/client for enterprise tool integration. Emerging requirement in Capgemini/EY postings.</div>
+            <div class="training-links">
+                <a href="https://www.youtube.com/watch?v=V5_l5D4ZvP0" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
+                <a href="https://modelcontextprotocol.io/" class="link-btn" target="_blank" rel="noopener">📖 MCP Docs</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-9" onchange="updateProgress()">
+                <label for="cb-9">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-9"></div></div>
+            <div class="progress-text" id="pt-9">0%</div>
+        </div>
+
+        <div class="training-item" id="item-10">
+            <h4><span class="week-badge">Week 10</span> Capstone Project: Enterprise Agent</h4>
+            <div class="training-meta">
+                <span>📺 4 hrs</span>
+                <span>🔴 Advanced</span>
+                <span>📝 Full production agentic system</span>
+            </div>
+            <div class="training-desc">Combine LangGraph + RAG + vector DB + FastAPI + CI/CD + K8s + observability. Deploy to AWS/Azure. Add to GitHub portfolio.</div>
+            <div class="training-links">
+                <a href="https://github.com/Arnav1771" class="link-btn" target="_blank" rel="noopener">📂 Your GitHub</a>
+                <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-pages-settings" class="link-btn" target="_blank" rel="noopener">📖 GitHub Pages</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-10" onchange="updateProgress()">
+                <label for="cb-10">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-10"></div></div>
+            <div class="progress-text" id="pt-10">0%</div>
+        </div>
+
+        <div class="training-item" id="item-11">
+            <h4><span class="week-badge">Week 11</span> Resume & LinkedIn Optimization</h4>
+            <div class="training-meta">
+                <span>📺 1 hr</span>
+                <span>🟢 Beginner</span>
+                <span>📝 Tailored resume for GenAI roles</span>
+            </div>
+            <div class="training-desc">Rewrite resume emphasizing LangGraph, agentic AI, RAG, production deployments. Add your capstone project with metrics.</div>
+            <div class="training-links">
+                <a href="https://www.youtube.com/watch?v=i5JL7qN7FV8" class="link-btn video" target="_blank" rel="noopener">📺 Free Guide</a>
+                <a href="https://www.linkedin.com/" class="link-btn" target="_blank" rel="noopener">📖 LinkedIn</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-11" onchange="updateProgress()">
+                <label for="cb-11">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-11"></div></div>
+            <div class="progress-text" id="pt-11">0%</div>
+        </div>
+
+        <div class="training-item" id="item-12">
+            <h4><span class="week-badge">Week 12</span> Apply & Interview Prep</h4>
+            <div class="training-meta">
+                <span>📺 2 hrs</span>
+                <span>🟢 Beginner</span>
+                <span>📝 Apply to 10+ GenAI roles</span>
+            </div>
+            <div class="training-desc">Apply to Bengaluru GenAI roles (Deloitte, EY, Capgemini, Databricks, Stripe, etc.). Practice agent design, eval, and system design interviews.</div>
+            <div class="training-links">
+                <a href="https://southasiacareers.deloitte.com/job/Bengaluru-Senior-Consultant-Generative-AI-Bengaluru-Engineering-Platform-Development-%26-Integration/59415344" class="link-btn" target="_blank" rel="noopener">💼 Deloitte JD</a>
+                <a href="https://careers.ey.com/ey/job/Bengaluru-MS-FDL-Senior-AI-Engineering-KA-560016/1462104333" class="link-btn" target="_blank" rel="noopener">💼 EY JD</a>
+            </div>
+            <div class="checkbox-row">
+                <input type="checkbox" id="cb-12" onchange="updateProgress()">
+                <label for="cb-12">Mark complete</label>
+            </div>
+            <div class="progress-container" style="margin-top:0.5rem;"><div class="progress-bar" id="pb-12"></div></div>
+            <div class="progress-text" id="pt-12">0%</div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Sources (all verified, Dec 2026):</strong></p>
+        <ul style="margin-left: 1rem; color: #94a3b8; font-size: 0.75rem;">
+            <li><a href="https://skillenai.com/data/role/genai-engineer/bengaluru" class="source-link" target="_blank">Skillenai — GenAI Engineer Bengaluru (90-day postings, Dec 2026)</a></li>
+            <li><a href="https://thegenioprep.com/jobs/generative-ai-jobs-in-bengaluru" class="source-link" target="_blank">GenioPrep — 281 GenAI jobs in Bengaluru (Dec 2026)</a></li>
+            <li><a href="https://jobspiq.in/skills/generative-ai" class="source-link" target="_blank">Jobspiq — 7,060 GenAI listings in India</a></li>
+            <li><a href="https://jobspiq.in/blog/state-of-tech-hiring-2026-11" class="source-link" target="_blank">Jobspiq — State of Tech Hiring India (Nov 2026)</a></li>
+            <li><a href="https://hyrezy.com/reports/genai-skills-india-2026" class="source-link" target="_blank">HyrEzy — GenAI Skills India Talent Pool 2026</a></li>
+            <li><a href="https://peoplelogic.in/newsletter/india-ai-ml-talent-hiring-trends" class="source-link" target="_blank">PeopleLogic — AI/ML Talent India Hiring Trends 2026</a></li>
+            <li><a href="https://www.3ranga.com/blog/ai-engineer-jobs-india-2026" class="source-link" target="_blank">3ranga — AI Engineer Jobs India 2026</a></li>
+            <li><a href="https://hyrezy.com/reports/bangalore-tech-salary-report-2026/" class="source-link" target="_blank">HyrEzy — Bangalore Tech Salary Report 2026</a></li>
+            <li><a href="https://community.nasscom.in/communities/talent-skills/typical-pay-versus-headline-pay-what-19-million-reported-salaries-say" class="source-link" target="_blank">NASSCOM — AI salary data from AmbitionBox</a></li>
+            <li><a href="https://careers.capgemini.com/job/Bangalore-Agentic-AI-Lead/1460993933" class="source-link" target="_blank">Capgemini — Agentic AI Lead JD (Bengaluru)</a></li>
+            <li><a href="https://jobs.appliedmaterials.com/job/bengaluru/senior-ai-engineer-agentic-ai/95/101025971776" class="source-link" target="_blank">Applied Materials — Senior AI Engineer Agentic AI JD</a></li>
+            <li><a href="https://careers.ey.com/ey/job/Bengaluru-EY-GDS-Consulting-AIA-Mistral-Agentic-AI-Developer-Senior-Manager-KA-560048/1457658633" class="source-link" target="_blank">EY — AI Eng Architect Mistral Agentic AI JD</a></li>
+        </ul>
+
+        <div class="disclaimer">
+            <strong>Disclaimer:</strong> All statistics and job data are from the sources cited above, accessed December 2026. Video links are free YouTube resources from real channels — if any link breaks, search the channel name + topic on YouTube. Some salary figures are employee-reported (AmbitionBox) and may not reflect offer data. The training plan assumes ~10 hours/week; adjust based on your availability. This page is generated for personal career planning — verify all job details on official company career pages before applying.
+        </div>
+    </footer>
+
+    <script>
+        const totalItems = 12;
+        let completed = 0;
+
+        function updateProgress() {
+            completed = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                const cb = document.getElementById('cb-' + i);
+                const pb = document.getElementById('pb-' + i);
+                const pt = document.getElementById('pt-' + i);
+                if (cb.checked) {
+                    completed++;
+                    pb.style.width = '100%';
+                    pt.textContent = '100%';
+                    localStorage.setItem('cb-' + i, 'true');
+                } else {
+                    pb.style.width = '0%';
+                    pt.textContent = '0%';
+                    localStorage.setItem('cb-' + i, 'false');
+                }
+            }
+            const pct = Math.round((completed / totalItems) * 100);
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-text').textContent = pct + '% complete (' + completed + '/' + totalItems + ' modules)';
+        }
+
+        // Restore state
+        for (let i = 1; i <= totalItems; i++) {
+            const cb = document.getElementById('cb-' + i);
+            const saved = localStorage.getItem('cb-' + i);
+            if (saved === 'true') cb.checked = true;
+        }
+        updateProgress();
+    </script>
+</body>
+</html>
