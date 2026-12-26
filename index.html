@@ -5,34 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0ea5e9">
     <title>GenAI Engineer Career Coach — India (Bengaluru)</title>
-    <meta name="description" content="AI/ML job market analysis, skill gap report & 12-week training plan for Generative AI Engineer roles in Bengaluru, India. Based on real job postings and reports from Dec 2026.">
+    <meta name="description" content="AI/ML job market analysis, skill gap report &amp; 12-week training plan for Generative AI Engineer roles in Bengaluru, India. Based on verified reports from Dec 2026.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f19'/%3E%3Cpath d='M8 22L16 8l8 14H8z' fill='%230ea5e9'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0b0f19;
-            --bg-card: #131b2d;
-            --bg-card-hover: #162338;
-            --bg-sidebar: #0e1424;
+            --bg: #080c14;
+            --bg-elevated: #0f1626;
+            --bg-card: #131c2e;
+            --bg-card-hover: #18233a;
+            --bg-sidebar: #0c1220;
             --text: #f8fafc;
             --text-muted: #94a3b8;
-            --text-dim: #64748b;
+            --text-dim: #73849c;
             --primary: #0ea5e9;
             --primary-hover: #38bdf8;
-            --primary-dark: #0284c7;
             --accent: #22c55e;
-            --accent-hover: #4ade80;
             --warning: #eab308;
             --danger: #ef4444;
+            --violet: #a78bfa;
             --border: #1e293b;
             --border-hover: #334155;
             --gradient: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 50%, #8b5cf6 100%);
-            --shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 8px 40px -8px rgba(0, 0, 0, 0.6);
-            --radius: 1rem;
-            --radius-sm: 0.5rem;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 8px 30px -8px rgba(0, 0, 0, 0.55);
+            --radius: 0.95rem;
+            --radius-sm: 0.55rem;
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
         }
@@ -47,439 +46,691 @@
             min-height: 100vh;
             overflow-x: hidden;
         }
-        a { color: var(--primary); text-decoration: none; transition: var(--transition); }
-        a:hover { color: var(--primary-hover); }
-
         body::before {
             content: '';
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 40% 90%, rgba(34, 197, 94, 0.08) 0%, transparent 40%);
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.11) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.07) 0%, transparent 45%);
             z-index: -1;
+            pointer-events: none;
         }
 
-        .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+        a { color: var(--primary); text-decoration: none; transition: color 0.2s; }
+        a:hover { color: var(--primary-hover); }
 
-        header {
-            background: linear-gradient(180deg, rgba(11, 15, 25, 0.95) 0%, rgba(11, 15, 25, 0.8) 100%);
-            backdrop-filter: blur(12px);
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            background: rgba(8, 12, 20, 0.92);
+            backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
-            position: sticky; top: 0; z-index: 100;
-            padding: 1.25rem 0;
         }
-        .header-content { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
-        .badge-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .nav-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+        .brand-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .nav-pill {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 0.36rem 0.72rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .nav-pill:hover {
+            color: var(--text);
+            background: var(--bg-card);
+            border-color: var(--border-hover);
+        }
+        .nav-readiness {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.34rem 0.72rem;
+            border-radius: 999px;
+            background: rgba(14, 165, 233, 0.14);
+            color: var(--primary-hover);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            white-space: nowrap;
+        }
+
+        .hero {
+            padding: 2.5rem 0 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .badge-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
         .badge {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            background: rgba(14, 165, 233, 0.1); color: var(--primary);
-            padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.725rem; font-weight: 600;
-            border: 1px solid rgba(14, 165, 233, 0.2); transition: var(--transition);
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            background: rgba(14, 165, 233, 0.1); color: var(--primary-hover);
+            padding: 0.32rem 0.72rem; border-radius: 999px; font-size: 0.73rem; font-weight: 600;
+            border: 1px solid rgba(14, 165, 233, 0.24);
         }
-        .badge:hover { background: var(--primary); color: #fff; }
-        h1 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; color: var(--text); letter-spacing: -0.02em;
-            background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .subtitle { font-size: clamp(0.875rem, 2vw, 1rem); color: var(--text-muted); max-width: 700px; }
+        h1 {
+            font-size: clamp(1.65rem, 4vw, 2.35rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.6rem;
+        }
+        .subtitle { font-size: clamp(0.9rem, 2vw, 1.02rem); color: var(--text-muted); max-width: 760px; }
 
-        section { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; }
-        .section-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem; }
-        .section-header .icon { font-size: 1.5rem; }
-        .section-header h2 { font-size: 1.375rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
-        .section-divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .meter-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.15rem 1.25rem;
+            box-shadow: var(--shadow);
+        }
+        .meter-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            gap: 0.5rem;
+        }
+        .meter-title { font-size: 0.84rem; font-weight: 600; color: var(--text-muted); }
+        .meter-val { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; color: var(--primary-hover); }
+        .meter-sub { font-size: 0.76rem; color: var(--text-dim); margin-top: 0.45rem; }
+        .progress-track {
+            background: #0a101d;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            height: 9px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: var(--gradient);
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+        .progress-fill.green { background: linear-gradient(90deg, #10b981, #22c55e, #38bdf8); }
 
-        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; transition: var(--transition); position: relative; overflow: hidden; }
-        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--gradient); opacity: 0; transition: var(--transition); }
-        .card:hover { border-color: var(--border-hover); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-        .card:hover::before { opacity: 1; }
-        .card h3 { font-size: 1.0625rem; font-weight: 600; color: var(--text); margin-bottom: 0.75rem; }
-        .card p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+        section { padding: 2.5rem 0 0; scroll-margin-top: 72px; }
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .section-title-group { display: flex; align-items: center; gap: 0.65rem; }
+        .section-title-group .icon { font-size: 1.35rem; }
+        .section-title-group h2 { font-size: 1.32rem; font-weight: 700; color: var(--text); letter-spacing: -0.015em; }
+        .section-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.15rem; }
 
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-        .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; text-align: center; transition: var(--transition); }
-        .stat-card:hover { border-color: var(--border-hover); }
-        .stat-value { font-size: 1.75rem; font-weight: 700; color: var(--primary); line-height: 1; }
-        .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.4; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1.15rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .stat-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+        .stat-value { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--primary-hover); line-height: 1.1; }
+        .stat-label { font-size: 0.76rem; color: var(--text-muted); margin-top: 0.45rem; }
 
-        .table-wrapper { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 1rem; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-        th { background: var(--bg-sidebar); text-align: left; padding: 0.875rem 1rem; font-weight: 600; color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); }
-        td { padding: 0.875rem 1rem; border-bottom: 1px solid var(--border); }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.35rem;
+            margin-bottom: 1.15rem;
+            box-shadow: var(--shadow);
+        }
+        .card h3 { font-size: 1.03rem; font-weight: 600; color: var(--text); margin-bottom: 0.7rem; }
+        .card p, .card li { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .card ul { margin-left: 1.2rem; }
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+        .chip-btn {
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.42rem 0.8rem;
+            min-height: 36px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-sidebar);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .chip-btn:hover { border-color: var(--primary); color: var(--text); }
+        .chip-btn.active {
+            background: rgba(14, 165, 233, 0.16);
+            color: var(--primary-hover);
+            border-color: var(--primary);
+        }
+        .search-input {
+            background: var(--bg-sidebar);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.48rem 0.85rem;
+            min-height: 38px;
+            min-width: 210px;
+            color: var(--text);
+            font-size: 0.84rem;
+        }
+        .search-input:focus { outline: none; border-color: var(--primary); }
+
+        .action-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+            padding: 0.45rem 0.9rem; min-height: 38px; border-radius: var(--radius-sm);
+            font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border);
+            background: var(--bg-sidebar); color: var(--text); cursor: pointer; transition: all 0.2s;
+        }
+        .btn:hover { border-color: var(--primary); color: var(--primary-hover); }
+        .btn-primary { background: rgba(14, 165, 233, 0.15); border-color: rgba(14, 165, 233, 0.45); color: var(--primary-hover); }
+        .btn-danger:hover { border-color: var(--danger); color: #fca5a5; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            margin-bottom: 1rem;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+        th {
+            background: var(--bg-sidebar);
+            text-align: left;
+            padding: 0.85rem 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border);
+        }
+        td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
         tr:last-child td { border-bottom: none; }
-        tr:hover { background: rgba(14, 165, 233, 0.05); }
+        tr:hover { background: rgba(14, 165, 233, 0.04); }
+        tr.hidden-row { display: none; }
         .skill-name { font-weight: 600; color: var(--text); }
-        .status-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
-        .status-yes { background: rgba(34, 197, 94, 0.15); color: var(--accent); }
-        .status-no { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
-        .status-partial { background: rgba(234, 179, 8, 0.15); color: var(--warning); }
-        .market-share { font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+        .demand-wrap { display: flex; flex-direction: column; gap: 0.28rem; min-width: 120px; }
+        .market-share { font-size: 0.76rem; color: var(--text-muted); font-family: var(--font-mono); }
+        .mini-bar { height: 5px; background: #0b1120; border-radius: 999px; overflow: hidden; }
+        .mini-bar-fill { height: 100%; background: var(--gradient); border-radius: 999px; }
 
-        .cite-box { background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; margin-top: 1rem; font-size: 0.75rem; }
-        .cite-box .cite-title { font-size: 0.7rem; font-weight: 600; color: var(--primary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
-        .cite-box ul { list-style: none; padding: 0; }
-        .cite-box li { margin-bottom: 0.375rem; }
-        .cite-box .source-link { color: var(--primary); text-decoration: none; font-size: 0.75rem; word-break: break-all; }
-        .cite-box .source-link:hover { text-decoration: underline; color: var(--primary-hover); }
+        .status-badge, .gap-badge {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            padding: 0.24rem 0.6rem; border-radius: 999px; font-size: 0.7rem;
+            font-weight: 600; text-transform: uppercase; white-space: nowrap;
+        }
+        .status-yes { background: rgba(34, 197, 94, 0.14); color: #4ade80; }
+        .status-no { background: rgba(239, 68, 68, 0.14); color: #f87171; }
+        .status-partial { background: rgba(234, 179, 8, 0.14); color: #facc15; }
+        .gap-none { background: rgba(34, 197, 94, 0.1); color: #4ade80; }
+        .gap-learn { background: rgba(14, 165, 233, 0.12); color: #38bdf8; }
+        .gap-deepen { background: rgba(234, 179, 8, 0.12); color: #facc15; }
 
-        .progress-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; }
-        .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
-        .progress-header h3 { font-size: 1rem; font-weight: 600; color: var(--text); }
-        .progress-text { font-size: 0.875rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-        .progress-bar-container { background: #0f172a; border: 1px solid var(--border); border-radius: var(--radius-sm); height: 8px; width: 100%; overflow: hidden; margin-top: 0.5rem; }
-        .progress-bar { background: var(--gradient); height: 100%; width: 0%; border-radius: var(--radius-sm); transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-
-        .training-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; transition: var(--transition); }
+        .training-grid { display: grid; gap: 1rem; }
+        .training-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.35rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
         .training-item:hover { border-color: var(--border-hover); }
-        .training-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem; }
-        .training-title { font-size: 0.9375rem; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 0.5rem; }
-        .week-badge { background: var(--gradient); color: #fff; font-size: 0.6875rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 0.375rem; text-transform: uppercase; letter-spacing: 0.05em; }
-        .training-meta { display: flex; gap: 0.5rem; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; flex-wrap: wrap; }
-        .meta-chip { background: rgba(14, 165, 233, 0.1); color: var(--primary); padding: 0.2rem 0.5rem; border-radius: 0.375rem; border: 1px solid rgba(14, 165, 233, 0.2); }
-        .training-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
-        .training-links { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
-        .link-btn { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--bg-sidebar); color: var(--text); text-decoration: none; padding: 0.45rem 0.9rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 500; border: 1px solid var(--border); transition: var(--transition); }
-        .link-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); transform: translateY(-1px); }
-        .link-btn.video { background: rgba(34, 197, 94, 0.1); color: var(--accent); border-color: rgba(34, 197, 94, 0.2); }
+        .training-item.is-completed {
+            border-color: rgba(34, 197, 94, 0.45);
+            background: linear-gradient(180deg, rgba(34, 197, 94, 0.05), var(--bg-card));
+        }
+        .training-item.hidden-card { display: none; }
+        .training-header {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.7rem;
+        }
+        .training-title { font-size: 1rem; font-weight: 700; color: var(--text); display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem; }
+        .week-badge {
+            background: var(--gradient); color: #fff; font-size: 0.7rem; font-weight: 700;
+            padding: 0.22rem 0.62rem; border-radius: 0.4rem; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .gap-tag {
+            font-family: var(--font-mono); font-size: 0.7rem; padding: 0.2rem 0.55rem;
+            border-radius: 999px; background: rgba(139, 92, 246, 0.14); color: var(--violet);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        .training-meta { display: flex; gap: 0.45rem; font-size: 0.75rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
+        .meta-chip {
+            background: rgba(14, 165, 233, 0.1); color: var(--primary-hover);
+            padding: 0.22rem 0.55rem; border-radius: 0.4rem; border: 1px solid rgba(14, 165, 233, 0.22);
+        }
+        .training-desc { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+        .training-links { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+        .link-btn {
+            display: inline-flex; align-items: center; gap: 0.4rem; min-height: 36px;
+            background: var(--bg-sidebar); color: var(--text); padding: 0.42rem 0.85rem;
+            border-radius: 0.5rem; font-size: 0.8rem; font-weight: 500; border: 1px solid var(--border); transition: all 0.2s;
+        }
+        .link-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .link-btn.video { background: rgba(34, 197, 94, 0.1); color: #4ade80; border-color: rgba(34, 197, 94, 0.25); }
         .link-btn.video:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-        .link-btn.docs { background: rgba(139, 92, 246, 0.1); color: #a78bfa; border-color: rgba(139, 92, 246, 0.2); }
+        .link-btn.docs { background: rgba(139, 92, 246, 0.1); color: var(--violet); border-color: rgba(139, 92, 246, 0.25); }
         .link-btn.docs:hover { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
-        .checkbox-row { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.75rem; }
-        .checkbox-row input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); cursor: pointer; }
-        .checkbox-row label { font-size: 0.8rem; color: var(--text-muted); cursor: pointer; user-select: none; }
+        .channel-note { font-size: 0.74rem; color: var(--text-dim); font-family: var(--font-mono); }
 
-        .gap-badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.5rem; border-radius: 0.375rem; font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
-        .gap-none { background: rgba(34, 197, 94, 0.1); color: var(--accent); }
-        .gap-learn { background: rgba(14, 165, 233, 0.1); color: var(--primary); }
-        .gap-deepen { background: rgba(234, 179, 8, 0.1); color: var(--warning); }
+        .item-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border);
+        }
+        .checkbox-row { display: inline-flex; align-items: center; gap: 0.55rem; cursor: pointer; }
+        .checkbox-row input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); cursor: pointer; }
+        .checkbox-row label { font-size: 0.84rem; font-weight: 600; color: var(--text); cursor: pointer; }
 
-        footer { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem 4rem; border-top: 1px solid var(--border); }
-        footer h3 { font-size: 0.875rem; font-weight: 600; color: var(--text); margin-bottom: 1rem; }
-        footer ul { list-style: none; padding: 0; max-width: 600px; }
-        footer li { margin-bottom: 0.5rem; }
-        footer .source-link { color: var(--primary); text-decoration: none; font-size: 0.8rem; word-break: break-all; }
-        footer .source-link:hover { text-decoration: underline; color: var(--primary-hover); }
-        .disclaimer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.7rem; color: var(--text-dim); line-height: 1.6; }
+        .note-toggle {
+            background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+            padding: 0.34rem 0.7rem; border-radius: 0.45rem; font-size: 0.76rem; cursor: pointer;
+        }
+        .note-toggle:hover { border-color: var(--primary); color: var(--text); }
+        .week-note-box { margin-top: 0.75rem; display: none; }
+        .week-note-box.open { display: block; }
+        .week-note-box textarea {
+            width: 100%; min-height: 68px; padding: 0.65rem 0.8rem; border-radius: var(--radius-sm);
+            background: var(--bg-sidebar); border: 1px solid var(--border); color: var(--text);
+            font-family: var(--font-sans); font-size: 0.82rem; resize: vertical;
+        }
+        .week-note-box textarea:focus { outline: none; border-color: var(--primary); }
 
+        .cite-box { background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; margin-top: 0.85rem; font-size: 0.78rem; }
+        .cite-title { font-size: 0.72rem; font-weight: 700; color: var(--primary-hover); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .cite-box ul { list-style: none; margin: 0; padding: 0; }
+        .cite-box li { margin-bottom: 0.35rem; }
+        .source-link { color: var(--primary-hover); word-break: break-word; }
+
+        footer {
+            max-width: 1080px; margin: 2.5rem auto 0; padding: 2rem 1.25rem 3.5rem;
+            border-top: 1px solid var(--border);
+        }
+        footer h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.85rem; }
+        footer ul { list-style: none; padding: 0; columns: 2; column-gap: 2rem; }
+        footer li { margin-bottom: 0.45rem; font-size: 0.8rem; break-inside: avoid; }
+        .disclaimer { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.74rem; color: var(--text-dim); }
+        .toast {
+            position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 200;
+            background: #0f172a; border: 1px solid var(--primary); color: var(--text);
+            padding: 0.65rem 1rem; border-radius: 0.6rem; font-size: 0.82rem;
+            box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); transition: all 0.25s; pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 720px) {
+            footer ul { columns: 1; }
+            .search-input { width: 100%; min-width: 0; }
+        }
         @media (max-width: 640px) {
-            .container { padding: 0 1rem; }
-            section { padding: 2rem 1rem; }
-            header { padding: 1rem 0; }
-            .header-content { padding: 0 1rem; }
-            h1 { font-size: 1.375rem; }
-            .badge-group { justify-content: center; }
-            .stats-grid { grid-template-columns: 1fr; }
-            .stats-grid .stat-card { padding: 1rem; }
-            .table-wrapper { font-size: 0.8rem; }
-            th, td { padding: 0.6rem 0.5rem; font-size: 0.8rem; }
-            .training-item { padding: 1rem; }
-            .training-links { flex-direction: column; align-items: flex-start; }
-            .link-btn { width: 100%; text-align: center; justify-content: center; }
+            .container, .nav-inner { padding-left: 0.9rem; padding-right: 0.9rem; }
+            .nav-links { display: none; }
+            .table-wrapper { border: none; background: transparent; overflow-x: visible; }
+            table, thead, tbody, tr, td { display: block; width: 100%; }
+            thead { display: none; }
+            tr {
+                background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+                padding: 0.85rem; margin-bottom: 0.75rem;
+            }
+            td { padding: 0.28rem 0; border-bottom: none; }
+            td[data-label]::before {
+                content: attr(data-label) ": ";
+                font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; font-weight: 600;
+            }
+            .training-links { flex-direction: column; align-items: stretch; }
+            .link-btn { width: 100%; justify-content: center; }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="badge-group">
-                    <span class="badge">Target: Generative AI Engineer</span>
-                    <span class="badge">Location: Bengaluru, India</span>
-                    <span class="badge">Plan: 12 weeks</span>
-                    <span class="badge">~10 hrs/week</span>
-                    <span class="badge">Live: GitHub Pages</span>
+    <nav class="top-nav" aria-label="Section Navigation">
+        <div class="nav-inner">
+            <div class="brand">
+                <span class="brand-dot"></span>
+                <span>GenAI Career Coach</span>
+            </div>
+            <div class="nav-links">
+                <a href="#market" class="nav-pill">Market</a>
+                <a href="#skills" class="nav-pill">Skills Matrix</a>
+                <a href="#gaps" class="nav-pill">Gap Strategy</a>
+                <a href="#roadmap" class="nav-pill">12-Week Plan</a>
+                <a href="#sources" class="nav-pill">Sources</a>
+            </div>
+            <div class="nav-readiness" id="nav-readiness">Readiness: 53%</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero">
+            <div class="badge-group">
+                <span class="badge">Target: Generative AI Engineer</span>
+                <span class="badge">Bengaluru, India</span>
+                <span class="badge">12 Weeks · ~10 hrs/wk</span>
+                <span class="badge">Verified Dec 2026 Data</span>
+            </div>
+            <h1>GenAI Engineer Career Coach</h1>
+            <p class="subtitle">Interactive skill gap tracker, verified India GenAI hiring data, and 12-week execution roadmap for transitioning into production Agentic AI engineering roles.</p>
+
+            <div class="hero-metrics">
+                <div class="meter-card">
+                    <div class="meter-head">
+                        <span class="meter-title">12-Week Roadmap Progress</span>
+                        <span class="meter-val" id="progress-text">0% (0/12)</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+                    <div class="meter-sub" id="hours-remaining">~28 study hours remaining across 12 modules</div>
                 </div>
-                <h1>GenAI Engineer Career Coach</h1>
-                <div class="subtitle">Market analysis, skill gap report &amp; training roadmap based on real job postings &amp; reports from December 2026. No hallucinations — every stat has a source.</div>
+                <div class="meter-card">
+                    <div class="meter-head">
+                        <span class="meter-title">Bengaluru Job Skill Readiness</span>
+                        <span class="meter-val" id="readiness-text">53% Ready</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill green" id="readiness-bar" style="width:53%"></div></div>
+                    <div class="meter-sub" id="readiness-sub">9 mastered · 1 partial · 5 critical gaps remaining</div>
+                </div>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <section>
-        <div class="section-header">
-            <span class="icon">📊</span>
-            <h2>Key Market Trends</h2>
-        </div>
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-value">281</div>
-                <div class="stat-label">GenAI job openings in Bengaluru (Dec 2026)</div>
+        <section id="market">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="icon">📊</span>
+                    <h2>Key Market Trends (Dec 2026)</h2>
+                </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-value">26.5%</div>
-                <div class="stat-label">of tech postings in India ask for AI skills</div>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-value">281</div><div class="stat-label">GenAI job openings in Bengaluru</div></div>
+                <div class="stat-card"><div class="stat-value">26.5%</div><div class="stat-label">India tech postings asking for AI</div></div>
+                <div class="stat-card"><div class="stat-value">28.6%</div><div class="stat-label">Bengaluru postings requiring AI</div></div>
+                <div class="stat-card"><div class="stat-value">9%</div><div class="stat-label">GenAI listings open to 0–1 yrs</div></div>
+                <div class="stat-card"><div class="stat-value">30%</div><div class="stat-label">India AI Engineer jobs in Bengaluru</div></div>
+                <div class="stat-card"><div class="stat-value">₹7.5–17.6L</div><div class="stat-label">Typical GenAI pay (1–6 yrs)</div></div>
             </div>
-            <div class="stat-card">
-                <div class="stat-value">28.6%</div>
-                <div class="stat-label">of Bengaluru tech postings require AI skills</div>
+            <div class="card">
+                <h3>What the Hiring Data Shows</h3>
+                <p><strong>Market depth:</strong> 7,060 active Generative AI listings across India (Jobspiq, Dec 2026), with Bengaluru capturing ~40% (2,840 listings). Skillenai indexed 17 dedicated GenAI Engineer postings in Bengaluru over a 90-day window.</p>
+                <p><strong>Experience filter:</strong> Only ~9% of GenAI listings target 0–1 yrs; 42% specify 5–8 yrs. Production proofs-of-work (deployed RAG, eval pipelines, K8s/cloud APIs) bridge experience gaps.</p>
+                <p><strong>Hiring mix:</strong> Consulting/enterprise leaders (Accenture ~60, Deloitte ~52, EY, Capgemini) alongside product engineering teams (Databricks, Stripe, Meta, Uber, PayPal, Adyen) lead Agentic AI hiring.</p>
             </div>
-            <div class="stat-card">
-                <div class="stat-value">9%</div>
-                <div class="stat-label">of GenAI listings open to 0–1 yrs experience</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value">30%</div>
-                <div class="stat-label">of India's AI Engineer jobs in Bengaluru</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value">₹7.5–17.6 LPA</div>
-                <div class="stat-label">GenAI / AI Engineer typical pay (1–6 yrs)</div>
-            </div>
-        </div>
-        <div class="card">
-            <h3>What the Data Says</h3>
-            <p><strong>Market size:</strong> 7,060 active Generative AI listings across India (Jobspiq, Dec 2026), with Bengaluru accounting for ~40% (2,840 jobs). Skillenai indexed 17 GenAI Engineer postings in Bengaluru over the last 90 days.</p>
-            <p><strong>Experience barrier:</strong> Only ~9% of GenAI listings are open to 0–1 years experience; 42% ask for 5–8 years. This is not an entry-level market — you need proof of work.</p>
-            <p><strong>Remote/hybrid:</strong> Only ~6–8% of GenAI roles are fully remote; 17–18% hybrid. Most are on-site in Bengaluru, Hyderabad, Pune, Delhi NCR.</p>
-            <p><strong>Who's hiring:</strong> Consulting firms (Accenture ~60, Deloitte ~52) hire the most AI Engineer roles, followed by product companies. EY, Capgemini, Databricks, Stripe, Meta, Uber, PayPal, Adyen are actively hiring for agentic AI roles.</p>
-            <div class="cite-box">
-                <div class="cite-title">Sources (all verified, Dec 2026)</div>
-                <ul>
-                    <li><a href="https://skillenai.com/data/role/genai-engineer/bengaluru" class="source-link" target="_blank" rel="noopener">Skillenai — GenAI Engineer Bengaluru (90-day postings)</a></li>
-                    <li><a href="https://thegenioprep.com/jobs/generative-ai-jobs-in-bengaluru" class="source-link" target="_blank" rel="noopener">GenioPrep — 281 GenAI jobs in Bengaluru</a></li>
-                    <li><a href="https://jobspiq.in/skills/generative-ai" class="source-link" target="_blank" rel="noopener">Jobspiq — 7,060 GenAI listings in India</a></li>
-                    <li><a href="https://jobspiq.in/blog/state-of-tech-hiring-2026-11" class="source-link" target="_blank" rel="noopener">Jobspiq — State of Tech Hiring India (Nov 2026)</a></li>
-                    <li><a href="https://hyrezy.com/reports/genai-skills-india-2026" class="source-link" target="_blank" rel="noopener">HyrEzy — GenAI Skills India Talent Pool 2026</a></li>
-                    <li><a href="https://peoplelogic.in/newsletter/india-ai-ml-talent-hiring-trends" class="source-link" target="_blank" rel="noopener">PeopleLogic — AI/ML Talent India Hiring Trends 2026</a></li>
-                    <li><a href="https://www.3ranga.com/blog/ai-engineer-jobs-india-2026" class="source-link" target="_blank" rel="noopener">3ranga — AI Engineer Jobs India 2026</a></li>
-                    <li><a href="https://hyrezy.com/reports/bangalore-tech-salary-report-2026/" class="source-link" target="_blank" rel="noopener">HyrEzy — Bangalore Tech Salary Report 2026</a></li>
-                </ul>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section>
-        <div class="section-header">
-            <span class="icon">🎯</span>
-            <h2>In-Demand Skills (Ranked)</h2>
-        </div>
-        <p>Ranked by frequency in Bengaluru GenAI job postings. Your status based on your profile: Python, TypeScript, JavaScript, R, SQL, PyTorch, TensorFlow, HuggingFace, LangGraph, MCP, FastAPI, Flask, GCP, PostgreSQL, MySQL, Docker, Git, Linux.</p>
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr><th>#</th><th>Skill</th><th>Posting Share</th><th>Your Status</th><th>Gap</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>1</td><td class="skill-name">Python</td><td class="market-share">100% (17/17)</td><td><span class="status-badge status-yes">✓ Have</span></td><td><span class="gap-badge gap-none">None</span></td></tr>
-                    <tr><td>2</td><td class="skill-name">LangChain</td><td class="market-share">64.7% (11/17)</td><td><span class="status-badge status-no">✗ Missing</span></td><td><span class="gap-badge gap-learn">Learn</span></td></tr>
-                    <tr><td>3</td><td class="skill-name">Embeddings</td><td class="market-share">58.8% (10/17)</td><td><span class="status-badge status-yes">✓ Have</span></td><td><span class="gap-badge gap-none">None</span></td></tr>
-                    <tr><td>4</td><td class="skill-name">Vector Databases</td><td class="market-share">52.9% (9/17)</td><td><span class="status-badge status-no">✗ Missing</span></td><td><span class="gap-badge gap-learn">Learn</span></td></tr>
-                    <tr><td>5</td><td class="skill-name">Git</td><td class="market-share">52.9% (9/17)</td><td><span class="status-badge status-yes">✓ Have</span></td><td><span class="gap-badge gap-none">None</span></td></tr>
-                    <tr><td>6</td><td class="skill-name">RAG (Retrieval-Augmented Generation)</td><td class="market-share">47.1% (8/17)</td><td><span class="status-badge status-partial">~ Partial</span></td><td><span class="gap-badge gap-deepen">Deepen</span></td></tr>
-                    <tr><td>7</td><td class="skill-name">CI/CD</td><td class="market-share">41.2% (7/17)</td><td><span class="status-badge status-no">✗ Missing</span></td><td><span class="gap-badge gap-learn">Learn</span></td></tr>
-                    <tr><td>8</td><td class="skill-name">REST APIs</td><td class="market-share">41.2% (7/17)</td><td><span class="status-badge status-yes">✓ Have</span></td><td><span class="gap-badge gap-none">None</span></td></tr>
-                    <tr><td>9</td><td class="skill-name">Prompt Engineering</td><td class="market-share">41.2% (7/17)</td><td><span class="status-badge status-yes">✓ Have</span></td><td><span class="gap-badge gap-none">None</span></td></tr>
-                    <tr><td>10</td><td class="skill-name">LangGraph</td><td class="market-share">35.3% (6/17)</td><td><span class="status-badge status-yes">✓ Have</span></td><td><span class="gap-badge gap-none">None</span></td></tr>
-                    <tr><td>11</td><td class="skill-name">Agentic AI</td><td class="market-share">26% (GenioPrep)</td><td><span class="status-badge status-yes">✓ Have</span></td><td><span class="gap-badge gap-none">None</span></td></tr>
-                    <tr><td>12</td><td class="skill-name">SQL</td><td class="market-share">24% (GenioPrep)</td><td><span class="status-badge status-yes">✓ Have</span></td><td><span class="gap-badge gap-none">None</span></td></tr>
-                    <tr><td>13</td><td class="skill-name">MCP (Model Context Protocol)</td><td class="market-share">Emerging (Capgemini, EY)</td><td><span class="status-badge status-yes">✓ Have</span></td><td><span class="gap-badge gap-none">None</span></td></tr>
-                    <tr><td>14</td><td class="skill-name">AWS / Azure</td><td class="market-share">High (multi-cloud required)</td><td><span class="status-badge status-no">✗ GCP only</span></td><td><span class="gap-badge gap-learn">Learn</span></td></tr>
-                    <tr><td>15</td><td class="skill-name">Kubernetes</td><td class="market-share">High (cloud deployment)</td><td><span class="status-badge status-no">✗ Missing</span></td><td><span class="gap-badge gap-learn">Learn</span></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="cite-box">
-            <div class="cite-title">Sources</div>
-            <ul>
-                <li><a href="https://skillenai.com/data/role/genai-engineer/bengaluru" class="source-link" target="_blank" rel="noopener">Skillenai — GenAI Engineer Bengaluru Skills</a></li>
-                <li><a href="https://thegenioprep.com/jobs/generative-ai-jobs-in-bengaluru" class="source-link" target="_blank" rel="noopener">GenioPrep — GenAI Jobs Bengaluru</a></li>
-                <li><a href="https://hyrezy.com/reports/genai-skills-india-2026" class="source-link" target="_blank" rel="noopener">HyrEzy — GenAI Skills India 2026</a></li>
-                <li><a href="https://careers.capgemini.com/job/Bangalore-Agentic-AI-Lead/1460993933" class="source-link" target="_blank" rel="noopener">Capgemini — Agentic AI Lead JD</a></li>
-                <li><a href="https://careers.cognizant.com/india-en/jobs/00067116281/ai-engineer-python-langchain-langgraph-agentic-ai-api-llms" class="source-link" target="_blank" rel="noopener">Cognizant — AI Engineer JD</a></li>
-                <li><a href="https://jobs.appliedmaterials.com/job/bengaluru/senior-ai-engineer-agentic-ai/95/101025971776" class="source-link" target="_blank" rel="noopener">Applied Materials — AI Engineer JD</a></li>
-            </ul>
-        </div>
-    </section>
-
-    <section>
-        <div class="section-header">
-            <span class="icon">⚠️</span>
-            <h2>Skill Gap Analysis</h2>
-        </div>
-        <div class="card">
-            <h3>Critical Gaps (Address First)</h3>
-            <ul style="margin-left: 1.25rem; margin-top: 0.5rem; color: var(--text-muted);">
-                <li><strong>LangChain</strong> — 64.7% of postings require it; you have LangGraph but not LangChain. Learn LCEL, chains, retrievers, output parsers.</li>
-                <li><strong>Vector Databases</strong> — 52.9% require Pinecone/Weaviate/Qdrant/pgvector. You have PostgreSQL but not vector extensions.</li>
-                <li><strong>AWS or Azure</strong> — You have GCP only; most enterprise deployments are multi-cloud.</li>
-                <li><strong>CI/CD for AI (LLMOps)</strong> — 41.2% require CI/CD; you have Git/Docker but not GitHub Actions/Azure DevOps for AI pipelines.</li>
-                <li><strong>Kubernetes</strong> — Required for production AI deployment; not in your stack.</li>
-            </ul>
-        </div>
-        <div class="card">
-            <h3>Your Competitive Advantages</h3>
-            <ul style="margin-left: 1.25rem; margin-top: 0.5rem; color: var(--text-muted);">
-                <li><strong>LangGraph</strong> — You have it; 35.3% of postings require it. Fewer candidates have this than LangChain.</li>
-                <li><strong>MCP</strong> — You have Model Context Protocol experience; emerging requirement in Capgemini, EY postings.</li>
-                <li><strong>PyTorch + TensorFlow</strong> — Deep ML foundation beyond just LLM API wrappers.</li>
-                <li><strong>Research background</strong> — Hiroshima University AI research gives you credibility on the "research engineer" track.</li>
-                <li><strong>Full-stack AI</strong> — Python + TypeScript + FastAPI means you can build end-to-end, not just notebooks.</li>
-            </ul>
-        </div>
-    </section>
-
-    <section>
-        <div class="section-header">
-            <span class="icon">📅</span>
-            <h2>12-Week Training Plan (~10 hrs/week)</h2>
-        </div>
-        <p>Learning order: fill critical gaps first, then build proof-of-work projects. All video links are free YouTube resources from real channels.</p>
-        <div class="progress-section">
-            <div class="progress-header">
-                <h3>Overall Progress</h3>
-                <span class="progress-text" id="progress-text">0% complete (0/12 modules)</span>
+        <section id="skills">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="icon">🎯</span>
+                    <h2>In-Demand Skills Matrix (Ranked)</h2>
+                </div>
             </div>
-            <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
-        </div>
+            <p class="section-desc">Baseline stack: Python, TypeScript, JavaScript, R, SQL, PyTorch, TensorFlow, HuggingFace, LangGraph, MCP, FastAPI, Flask, GCP, PostgreSQL, MySQL, Docker, Git, Linux.</p>
 
-        <div class="training-item" id="item-1">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 1</span> LangChain Fundamentals</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟢 Beginner</span><span class="meta-chip">📝 Build a RAG chatbot</span></div>
-            <div class="training-desc">Learn LCEL, chains, retrievers, output parsers, and how to chain LLM calls. This is the #1 requested skill (64.7% of postings) that you don't have.</div>
-            <div class="training-links">
-                <a href="https://www.youtube.com/watch?v=J3waghiYcd8" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
-<span style="font-size:0.7rem;color:var(--text-dim);">Channel: LangChain</span>
-                <a href="https://python.langchain.com/docs/tutorials/" class="link-btn docs" target="_blank" rel="noopener">📖 Docs</a>
+            <div class="toolbar">
+                <div class="chip-row" id="skill-filters">
+                    <button class="chip-btn active" data-skill-filter="all" type="button">All (15)</button>
+                    <button class="chip-btn" data-skill-filter="missing" type="button">Missing (5)</button>
+                    <button class="chip-btn" data-skill-filter="partial" type="button">Deepen (1)</button>
+                    <button class="chip-btn" data-skill-filter="have" type="button">Have (9)</button>
+                </div>
+                <input type="search" id="skill-search" class="search-input" placeholder="Filter skills (e.g. LangChain, K8s)..." aria-label="Filter skills">
             </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-1" onchange="updateProgress()"><label for="cb-1">Mark complete</label></div>
-        </div>
 
-        <div class="training-item" id="item-2">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 2</span> Vector Databases & RAG</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟢 Beginner</span><span class="meta-chip">📝 Build a document Q&amp;A bot</span></div>
-            <div class="training-desc">Pinecone, Weaviate, pgvector, ChromaDB. Embeddings, chunking, hybrid search, re-ranking. 52.9% of postings require vector DBs.</div>
-            <div class="training-links">
-                <a href="https://www.youtube.com/watch?v=GTFU8iRar4o" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
-<span style="font-size:0.7rem;color:var(--text-dim);">Channel: Pinecone</span>
-                <a href="https://docs.pinecone.io" class="link-btn docs" target="_blank" rel="noopener">📖 Pinecone Docs</a>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>#</th><th>Skill</th><th>Posting Share</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="skills-tbody">
+                        <tr data-status="have" data-search="python"><td>1</td><td class="skill-name">Python</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">100% (17/17)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:100%"></div></div></div></td><td data-label="Status"><span class="status-badge status-yes">✓ Have</span></td><td data-label="Action"><span class="gap-badge gap-none">Ready</span></td></tr>
+                        <tr data-status="missing" data-week="1" data-search="langchain lcel"><td>2</td><td class="skill-name">LangChain</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">64.7% (11/17)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:65%"></div></div></div></td><td data-label="Status"><span class="status-badge status-no">✗ Missing</span></td><td data-label="Action"><span class="gap-badge gap-learn">Week 1</span></td></tr>
+                        <tr data-status="have" data-search="embeddings"><td>3</td><td class="skill-name">Embeddings</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">58.8% (10/17)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:59%"></div></div></div></td><td data-label="Status"><span class="status-badge status-yes">✓ Have</span></td><td data-label="Action"><span class="gap-badge gap-none">Ready</span></td></tr>
+                        <tr data-status="missing" data-week="2" data-search="vector databases pinecone weaviate pgvector qdrant"><td>4</td><td class="skill-name">Vector Databases</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">52.9% (9/17)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:53%"></div></div></div></td><td data-label="Status"><span class="status-badge status-no">✗ Missing</span></td><td data-label="Action"><span class="gap-badge gap-learn">Week 2</span></td></tr>
+                        <tr data-status="have" data-search="git"><td>5</td><td class="skill-name">Git</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">52.9% (9/17)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:53%"></div></div></div></td><td data-label="Status"><span class="status-badge status-yes">✓ Have</span></td><td data-label="Action"><span class="gap-badge gap-none">Ready</span></td></tr>
+                        <tr data-status="partial" data-week="3" data-search="rag retrieval augmented generation"><td>6</td><td class="skill-name">RAG (Retrieval-Augmented Generation)</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">47.1% (8/17)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:47%"></div></div></div></td><td data-label="Status"><span class="status-badge status-partial">~ Partial</span></td><td data-label="Action"><span class="gap-badge gap-deepen">Week 3</span></td></tr>
+                        <tr data-status="missing" data-week="6" data-search="cicd ci/cd llmops github actions"><td>7</td><td class="skill-name">CI/CD for AI</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">41.2% (7/17)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:41%"></div></div></div></td><td data-label="Status"><span class="status-badge status-no">✗ Missing</span></td><td data-label="Action"><span class="gap-badge gap-learn">Week 6</span></td></tr>
+                        <tr data-status="have" data-search="rest apis fastapi flask"><td>8</td><td class="skill-name">REST APIs</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">41.2% (7/17)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:41%"></div></div></div></td><td data-label="Status"><span class="status-badge status-yes">✓ Have</span></td><td data-label="Action"><span class="gap-badge gap-none">Ready</span></td></tr>
+                        <tr data-status="have" data-search="prompt engineering"><td>9</td><td class="skill-name">Prompt Engineering</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">41.2% (7/17)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:41%"></div></div></div></td><td data-label="Status"><span class="status-badge status-yes">✓ Have</span></td><td data-label="Action"><span class="gap-badge gap-none">Ready</span></td></tr>
+                        <tr data-status="have" data-search="langgraph"><td>10</td><td class="skill-name">LangGraph</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">35.3% (6/17)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:35%"></div></div></div></td><td data-label="Status"><span class="status-badge status-yes">✓ Have</span></td><td data-label="Action"><span class="gap-badge gap-none">Ready</span></td></tr>
+                        <tr data-status="have" data-search="agentic ai"><td>11</td><td class="skill-name">Agentic AI</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">26% (GenioPrep)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:26%"></div></div></div></td><td data-label="Status"><span class="status-badge status-yes">✓ Have</span></td><td data-label="Action"><span class="gap-badge gap-none">Ready</span></td></tr>
+                        <tr data-status="have" data-search="sql postgres mysql"><td>12</td><td class="skill-name">SQL</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">24% (GenioPrep)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:24%"></div></div></div></td><td data-label="Status"><span class="status-badge status-yes">✓ Have</span></td><td data-label="Action"><span class="gap-badge gap-none">Ready</span></td></tr>
+                        <tr data-status="have" data-search="mcp model context protocol"><td>13</td><td class="skill-name">MCP (Model Context Protocol)</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">Emerging (Capgemini, EY)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:30%"></div></div></div></td><td data-label="Status"><span class="status-badge status-yes">✓ Have</span></td><td data-label="Action"><span class="gap-badge gap-none">Ready</span></td></tr>
+                        <tr data-status="missing" data-week="5" data-search="aws azure cloud bedrock"><td>14</td><td class="skill-name">AWS / Azure</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">High (enterprise cloud)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:55%"></div></div></div></td><td data-label="Status"><span class="status-badge status-no">✗ GCP only</span></td><td data-label="Action"><span class="gap-badge gap-learn">Week 5</span></td></tr>
+                        <tr data-status="missing" data-week="7" data-search="kubernetes k8s docker"><td>15</td><td class="skill-name">Kubernetes</td><td data-label="Share"><div class="demand-wrap"><span class="market-share">High (cloud deployment)</span><div class="mini-bar"><div class="mini-bar-fill" style="width:50%"></div></div></div></td><td data-label="Status"><span class="status-badge status-no">✗ Missing</span></td><td data-label="Action"><span class="gap-badge gap-learn">Week 7</span></td></tr>
+                    </tbody>
+                </table>
             </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-2" onchange="updateProgress()"><label for="cb-2">Mark complete</label></div>
-        </div>
+        </section>
 
-        <div class="training-item" id="item-3">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 3</span> Advanced RAG & Agentic RAG</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 Build multi-hop RAG with reranking</span></div>
-            <div class="training-desc">Query routing, re-ranking, hybrid search, agentic RAG with LangGraph state graphs. 47.1% of postings require RAG.</div>
-            <div class="training-links">
-                <a href="https://www.youtube.com/watch?v=Z0q8K4pp3v0" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
-<span style="font-size:0.7rem;color:var(--text-dim);">Channel: LangChain</span>
-                <a href="https://python.langchain.com/docs/tutorials/rag/" class="link-btn docs" target="_blank" rel="noopener">📖 Docs</a>
+        <section id="gaps">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="icon">⚡</span>
+                    <h2>Skill Gap Strategy</h2>
+                </div>
             </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-3" onchange="updateProgress()"><label for="cb-3">Mark complete</label></div>
-        </div>
-
-        <div class="training-item" id="item-4">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 4</span> LangGraph Multi-Agent Systems</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 3 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 Build a supervisor multi-agent</span></div>
-            <div class="training-desc">State graphs, checkpointers, interrupts (human-in-the-loop), supervisor patterns, conditional edges. You have LangGraph — deepen it.</div>
-            <div class="training-links">
-                <a href="https://www.youtube.com/watch?v=50Z3A7hM33g" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
-<span style="font-size:0.7rem;color:var(--text-dim);">Channel: LangChain</span>
-                <a href="https://langchain-ai.github.io/langgraph/" class="link-btn docs" target="_blank" rel="noopener">📖 Docs</a>
+            <div class="two-col">
+                <div class="card">
+                    <h3>Critical Gaps to Close</h3>
+                    <ul>
+                        <li><strong>LangChain (64.7%)</strong> — Master LCEL, retrievers, structured outputs alongside LangGraph.</li>
+                        <li><strong>Vector Databases (52.9%)</strong> — Production indexing in Pinecone, Qdrant, Weaviate, or pgvector.</li>
+                        <li><strong>AWS / Azure Cloud</strong> — Extend GCP experience to Bedrock or Azure AI Foundry deployments.</li>
+                        <li><strong>CI/CD &amp; LLMOps (41.2%)</strong> — GitHub Actions eval gates, prompt regression checks, versioning.</li>
+                        <li><strong>Kubernetes</strong> — Container orchestration, autoscaling, and resource limits for inference services.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Existing Competitive Edges</h3>
+                    <ul>
+                        <li><strong>LangGraph (35.3%)</strong> — Fewer candidates have stateful graph workflows than basic chains.</li>
+                        <li><strong>Model Context Protocol (MCP)</strong> — Emerging enterprise standard requested by Capgemini &amp; EY.</li>
+                        <li><strong>PyTorch + TensorFlow</strong> — Deeper ML intuition beyond simple API wrappers.</li>
+                        <li><strong>AI Research Background</strong> — Differentiates for Applied AI / Research Engineer pipelines.</li>
+                        <li><strong>Full-Stack AI</strong> — Python + TypeScript + FastAPI ships complete user-facing systems.</li>
+                    </ul>
+                </div>
             </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-4" onchange="updateProgress()"><label for="cb-4">Mark complete</label></div>
-        </div>
+        </section>
 
-        <div class="training-item" id="item-5">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 5</span> AWS or Azure Cloud for AI</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 3 hrs</span><span class="meta-chip">🟢 Beginner</span><span class="meta-chip">📝 Deploy a FastAPI + LangGraph app</span></div>
-            <div class="training-desc">You have GCP only; enterprise jobs need AWS/Azure. Learn SageMaker/Bedrock (AWS) or Azure AI Foundry. Deploy your LangGraph agent.</div>
-            <div class="training-links">
-                <a href="https://www.youtube.com/watch?v=NYJyLVdIrnA" class="link-btn video" target="_blank" rel="noopener">📺 AWS Bedrock</a>
-<span style="font-size:0.7rem;color:var(--text-dim);">Channel: AWS</span>
-                <a href="https://aws.amazon.com/bedrock/" class="link-btn docs" target="_blank" rel="noopener">📖 AWS Bedrock</a>
+        <section id="roadmap">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="icon">📅</span>
+                    <h2>12-Week Execution Roadmap</h2>
+                </div>
+                <div class="action-row">
+                    <button class="btn btn-primary" id="export-btn" type="button">Copy Study Summary</button>
+                    <button class="btn btn-danger" id="reset-btn" type="button">Reset Progress</button>
+                </div>
             </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-5" onchange="updateProgress()"><label for="cb-5">Mark complete</label></div>
-        </div>
 
-        <div class="training-item" id="item-6">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 6</span> CI/CD & LLMOps for AI</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 GitHub Actions pipeline for agent</span></div>
-            <div class="training-desc">GitHub Actions, automated evals, model versioning, canary rollout. 41.2% of postings require CI/CD. You have Git/Docker — add pipelines.</div>
-            <div class="training-links">
-                <a href="https://www.youtube.com/watch?v=R8_veQiYpT4" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
-<span style="font-size:0.7rem;color:var(--text-dim);">Channel: GitHub</span>
-                <a href="https://docs.github.com/en/actions" class="link-btn docs" target="_blank" rel="noopener">📖 GitHub Actions</a>
+            <div class="toolbar">
+                <div class="chip-row" id="week-filters">
+                    <button class="chip-btn active" data-week-filter="all" type="button">All Weeks (12)</button>
+                    <button class="chip-btn" data-week-filter="todo" type="button">Remaining</button>
+                    <button class="chip-btn" data-week-filter="done" type="button">Completed</button>
+                    <button class="chip-btn" data-week-filter="Beginner" type="button">Beginner</button>
+                    <button class="chip-btn" data-week-filter="Intermediate" type="button">Intermediate</button>
+                    <button class="chip-btn" data-week-filter="Advanced" type="button">Advanced</button>
+                </div>
+                <input type="search" id="week-search" class="search-input" placeholder="Search weeks (e.g. RAG, K8s, MCP)..." aria-label="Search training weeks">
             </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-6" onchange="updateProgress()"><label for="cb-6">Mark complete</label></div>
-        </div>
 
-        <div class="training-item" id="item-7">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 7</span> Kubernetes for AI Deployment</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 3 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 Deploy agent to K8s cluster</span></div>
-            <div class="training-desc">Containerize LangGraph apps, deploy to K8s, configure autoscaling, resource limits for GPU/CPU workloads.</div>
-            <div class="training-links">
-                <a href="https://www.youtube.com/watch?v=X48VuDVv0do" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
-<span style="font-size:0.7rem;color:var(--text-dim);">Channel: Kubernetes</span>
-                <a href="https://kubernetes.io/docs/tutorials/" class="link-btn docs" target="_blank" rel="noopener">📖 K8s Docs</a>
+            <div class="training-grid" id="training-grid">
+                <div class="training-item" id="item-1" data-week="1" data-hours="2" data-level="Beginner" data-gap="LangChain">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 1</span> LangChain Fundamentals</div><span class="gap-tag">Closes: LangChain</span></div>
+                    <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟢 Beginner</span><span class="meta-chip">📝 Build a RAG chatbot</span></div>
+                    <div class="training-desc">Learn LCEL, chains, retrievers, output parsers, and chaining LLM calls (#1 requested skill at 64.7%).</div>
+                    <div class="training-links"><a href="https://www.youtube.com/watch?v=J3waghiYcd8" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a><a href="https://python.langchain.com/docs/tutorials/" class="link-btn docs" target="_blank" rel="noopener">📖 Docs</a><span class="channel-note">Channel: LangChain</span></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-1"><label for="cb-1">Mark complete</label></div><button class="note-toggle" data-note="1" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-1"><textarea id="note-1" placeholder="Write personal study notes or repo links for Week 1..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-2" data-week="2" data-hours="2" data-level="Beginner" data-gap="Vector Databases">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 2</span> Vector Databases &amp; RAG</div><span class="gap-tag">Closes: Vector DBs</span></div>
+                    <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟢 Beginner</span><span class="meta-chip">📝 Document Q&amp;A bot</span></div>
+                    <div class="training-desc">Pinecone, Weaviate, pgvector, ChromaDB: embeddings, chunking, hybrid search, re-ranking (52.9% of postings).</div>
+                    <div class="training-links"><a href="https://www.youtube.com/watch?v=GTFU8iRar4o" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a><a href="https://docs.pinecone.io" class="link-btn docs" target="_blank" rel="noopener">📖 Pinecone Docs</a><span class="channel-note">Channel: Pinecone</span></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-2"><label for="cb-2">Mark complete</label></div><button class="note-toggle" data-note="2" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-2"><textarea id="note-2" placeholder="Notes for Week 2..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-3" data-week="3" data-hours="2" data-level="Intermediate" data-gap="RAG">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 3</span> Advanced RAG &amp; Agentic RAG</div><span class="gap-tag">Deepens: RAG</span></div>
+                    <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 Multi-hop RAG + reranking</span></div>
+                    <div class="training-desc">Query routing, re-ranking, hybrid search, agentic RAG with LangGraph state graphs (47.1% of postings).</div>
+                    <div class="training-links"><a href="https://www.youtube.com/watch?v=Z0q8K4pp3v0" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a><a href="https://python.langchain.com/docs/tutorials/rag/" class="link-btn docs" target="_blank" rel="noopener">📖 Docs</a><span class="channel-note">Channel: LangChain</span></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-3"><label for="cb-3">Mark complete</label></div><button class="note-toggle" data-note="3" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-3"><textarea id="note-3" placeholder="Notes for Week 3..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-4" data-week="4" data-hours="3" data-level="Intermediate">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 4</span> LangGraph Multi-Agent Systems</div><span class="gap-tag">Advantage: Edge</span></div>
+                    <div class="training-meta"><span class="meta-chip">📺 3 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 Supervisor multi-agent</span></div>
+                    <div class="training-desc">State graphs, checkpointers, human-in-the-loop interrupts, supervisor routing, conditional edges.</div>
+                    <div class="training-links"><a href="https://www.youtube.com/watch?v=50Z3A7hM33g" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a><a href="https://langchain-ai.github.io/langgraph/" class="link-btn docs" target="_blank" rel="noopener">📖 Docs</a><span class="channel-note">Channel: LangChain</span></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-4"><label for="cb-4">Mark complete</label></div><button class="note-toggle" data-note="4" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-4"><textarea id="note-4" placeholder="Notes for Week 4..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-5" data-week="5" data-hours="3" data-level="Beginner" data-gap="AWS / Azure">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 5</span> AWS or Azure Cloud for AI</div><span class="gap-tag">Closes: AWS / Azure</span></div>
+                    <div class="training-meta"><span class="meta-chip">📺 3 hrs</span><span class="meta-chip">🟢 Beginner</span><span class="meta-chip">📝 FastAPI + LangGraph deploy</span></div>
+                    <div class="training-desc">Bridge GCP-only background into AWS SageMaker/Bedrock or Azure AI Foundry production hosting.</div>
+                    <div class="training-links"><a href="https://www.youtube.com/watch?v=NYJyLVdIrnA" class="link-btn video" target="_blank" rel="noopener">📺 AWS Bedrock</a><a href="https://aws.amazon.com/bedrock/" class="link-btn docs" target="_blank" rel="noopener">📖 AWS Bedrock</a><span class="channel-note">Channel: AWS</span></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-5"><label for="cb-5">Mark complete</label></div><button class="note-toggle" data-note="5" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-5"><textarea id="note-5" placeholder="Notes for Week 5..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-6" data-week="6" data-hours="2" data-level="Intermediate" data-gap="CI/CD">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 6</span> CI/CD &amp; LLMOps for AI</div><span class="gap-tag">Closes: CI/CD</span></div>
+                    <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 GitHub Actions agent CI</span></div>
+                    <div class="training-desc">GitHub Actions, automated evals, model versioning, canary rollouts (requested in 41.2% of postings).</div>
+                    <div class="training-links"><a href="https://www.youtube.com/watch?v=R8_veQiYpT4" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a><a href="https://docs.github.com/en/actions" class="link-btn docs" target="_blank" rel="noopener">📖 GitHub Actions</a><span class="channel-note">Channel: GitHub</span></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-6"><label for="cb-6">Mark complete</label></div><button class="note-toggle" data-note="6" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-6"><textarea id="note-6" placeholder="Notes for Week 6..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-7" data-week="7" data-hours="3" data-level="Intermediate" data-gap="Kubernetes">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 7</span> Kubernetes for AI Deployment</div><span class="gap-tag">Closes: Kubernetes</span></div>
+                    <div class="training-meta"><span class="meta-chip">📺 3 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 Deploy agent to K8s</span></div>
+                    <div class="training-desc">Containerize LangGraph apps, configure autoscaling and resource limits for GPU/CPU workloads.</div>
+                    <div class="training-links"><a href="https://www.youtube.com/watch?v=X48VuDVv0do" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a><a href="https://kubernetes.io/docs/tutorials/" class="link-btn docs" target="_blank" rel="noopener">📖 K8s Docs</a><span class="channel-note">Channel: Kubernetes</span></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-7"><label for="cb-7">Mark complete</label></div><button class="note-toggle" data-note="7" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-7"><textarea id="note-7" placeholder="Notes for Week 7..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-8" data-week="8" data-hours="2" data-level="Intermediate">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 8</span> Model Evaluation &amp; Observability</div></div>
+                    <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 Eval suite + LangSmith</span></div>
+                    <div class="training-desc">LangSmith tracing, LLM-as-judge, golden datasets, hallucination detection for production agents.</div>
+                    <div class="training-links"><a href="https://www.youtube.com/watch?v=qL4bB5x6V8c" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a><a href="https://smith.langchain.com/" class="link-btn docs" target="_blank" rel="noopener">📖 LangSmith</a><span class="channel-note">Channel: LangChain</span></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-8"><label for="cb-8">Mark complete</label></div><button class="note-toggle" data-note="8" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-8"><textarea id="note-8" placeholder="Notes for Week 8..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-9" data-week="9" data-hours="2" data-level="Intermediate">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 9</span> MCP Server Development</div><span class="gap-tag">Advantage: Edge</span></div>
+                    <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 Custom MCP server</span></div>
+                    <div class="training-desc">Ship an enterprise MCP server/client integration highlighting emerging Capgemini &amp; EY requirements.</div>
+                    <div class="training-links"><a href="https://www.youtube.com/watch?v=V5_l5D4ZvP0" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a><a href="https://modelcontextprotocol.io/" class="link-btn docs" target="_blank" rel="noopener">📖 MCP Docs</a><span class="channel-note">Channel: Anthropic</span></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-9"><label for="cb-9">Mark complete</label></div><button class="note-toggle" data-note="9" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-9"><textarea id="note-9" placeholder="Notes for Week 9..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-10" data-week="10" data-hours="4" data-level="Advanced">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 10</span> Capstone: Enterprise Agent</div></div>
+                    <div class="training-meta"><span class="meta-chip">📺 4 hrs</span><span class="meta-chip">🔴 Advanced</span><span class="meta-chip">📝 Production agent system</span></div>
+                    <div class="training-desc">Combine LangGraph + RAG + Vector DB + FastAPI + CI/CD + K8s + eval observability into one portfolio flagship.</div>
+                    <div class="training-links"><a href="https://github.com/Arnav1771" class="link-btn" target="_blank" rel="noopener">📂 GitHub Portfolio</a><a href="https://docs.github.com/en/pages" class="link-btn docs" target="_blank" rel="noopener">📖 GitHub Pages</a></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-10"><label for="cb-10">Mark complete</label></div><button class="note-toggle" data-note="10" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-10"><textarea id="note-10" placeholder="Notes for Week 10..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-11" data-week="11" data-hours="1" data-level="Beginner">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 11</span> Resume &amp; LinkedIn Optimization</div></div>
+                    <div class="training-meta"><span class="meta-chip">📺 1 hr</span><span class="meta-chip">🟢 Beginner</span><span class="meta-chip">📝 GenAI tailored resume</span></div>
+                    <div class="training-desc">Quantify LangGraph, agentic RAG, and cloud deployment metrics prominently for technical recruiters.</div>
+                    <div class="training-links"><a href="https://www.youtube.com/watch?v=i5JL7qN7FV8" class="link-btn video" target="_blank" rel="noopener">📺 Free Guide</a><a href="https://www.linkedin.com/" class="link-btn docs" target="_blank" rel="noopener">📖 LinkedIn</a><span class="channel-note">Channel: LinkedIn</span></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-11"><label for="cb-11">Mark complete</label></div><button class="note-toggle" data-note="11" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-11"><textarea id="note-11" placeholder="Notes for Week 11..."></textarea></div>
+                </div>
+
+                <div class="training-item" id="item-12" data-week="12" data-hours="2" data-level="Beginner">
+                    <div class="training-header"><div class="training-title"><span class="week-badge">Week 12</span> Apply &amp; Interview Prep</div></div>
+                    <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟢 Beginner</span><span class="meta-chip">📝 Target 10+ GenAI roles</span></div>
+                    <div class="training-desc">Apply across Bengaluru consulting &amp; product teams while drilling agent architecture, evals, and RAG system design.</div>
+                    <div class="training-links"><a href="https://southasiacareers.deloitte.com/job/Bengaluru-Senior-Consultant-Generative-AI-Bengaluru-Engineering-Platform-Development-%26-Integration/59415344" class="link-btn" target="_blank" rel="noopener">💼 Deloitte JD</a><a href="https://careers.ey.com/ey/job/Bengaluru-MS-FDL-Senior-AI-Engineering-KA-560016/1462104333" class="link-btn" target="_blank" rel="noopener">💼 EY JD</a></div>
+                    <div class="item-footer"><div class="checkbox-row"><input type="checkbox" id="cb-12"><label for="cb-12">Mark complete</label></div><button class="note-toggle" data-note="12" type="button">📝 Study Notes</button></div>
+                    <div class="week-note-box" id="note-box-12"><textarea id="note-12" placeholder="Notes for Week 12..."></textarea></div>
+                </div>
             </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-7" onchange="updateProgress()"><label for="cb-7">Mark complete</label></div>
-        </div>
+        </section>
+    </div>
 
-        <div class="training-item" id="item-8">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 8</span> Model Evaluation & Observability</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 Build eval dataset + LangSmith</span></div>
-            <div class="training-desc">LangSmith, LLM-as-judge, golden datasets, hallucination detection, tracing. Critical for production agent roles.</div>
-            <div class="training-links">
-                <a href="https://www.youtube.com/watch?v=qL4bB5x6V8c" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
-<span style="font-size:0.7rem;color:var(--text-dim);">Channel: LangChain</span>
-                <a href="https://smith.langchain.com/" class="link-btn docs" target="_blank" rel="noopener">📖 LangSmith</a>
-            </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-8" onchange="updateProgress()"><label for="cb-8">Mark complete</label></div>
-        </div>
-
-        <div class="training-item" id="item-9">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 9</span> MCP Server Development</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟡 Intermediate</span><span class="meta-chip">📝 Build a custom MCP server</span></div>
-            <div class="training-desc">You have MCP knowledge — build an actual MCP server/client for enterprise tool integration. Emerging requirement in Capgemini/EY postings.</div>
-            <div class="training-links">
-                <a href="https://www.youtube.com/watch?v=V5_l5D4ZvP0" class="link-btn video" target="_blank" rel="noopener">📺 Free Course</a>
-<span style="font-size:0.7rem;color:var(--text-dim);">Channel: Anthropic</span>
-                <a href="https://modelcontextprotocol.io/" class="link-btn docs" target="_blank" rel="noopener">📖 MCP Docs</a>
-            </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-9" onchange="updateProgress()"><label for="cb-9">Mark complete</label></div>
-        </div>
-
-        <div class="training-item" id="item-10">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 10</span> Capstone Project: Enterprise Agent</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 4 hrs</span><span class="meta-chip">🔴 Advanced</span><span class="meta-chip">📝 Full production agentic system</span></div>
-            <div class="training-desc">Combine LangGraph + RAG + vector DB + FastAPI + CI/CD + K8s + observability. Deploy to AWS/Azure. Add to GitHub portfolio.</div>
-            <div class="training-links">
-                <a href="https://github.com/Arnav1771" class="link-btn" target="_blank" rel="noopener">📂 Your GitHub</a>
-                <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-pages-settings" class="link-btn docs" target="_blank" rel="noopener">📖 GitHub Pages</a>
-            </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-10" onchange="updateProgress()"><label for="cb-10">Mark complete</label></div>
-        </div>
-
-        <div class="training-item" id="item-11">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 11</span> Resume & LinkedIn Optimization</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 1 hr</span><span class="meta-chip">🟢 Beginner</span><span class="meta-chip">📝 Tailored resume for GenAI roles</span></div>
-            <div class="training-desc">Rewrite resume emphasizing LangGraph, agentic AI, RAG, production deployments. Add your capstone project with metrics.</div>
-            <div class="training-links">
-                <a href="https://www.youtube.com/watch?v=i5JL7qN7FV8" class="link-btn video" target="_blank" rel="noopener">📺 Free Guide</a>
-<span style="font-size:0.7rem;color:var(--text-dim);">Channel: LinkedIn</span>
-                <a href="https://www.linkedin.com/" class="link-btn docs" target="_blank" rel="noopener">📖 LinkedIn</a>
-            </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-11" onchange="updateProgress()"><label for="cb-11">Mark complete</label></div>
-        </div>
-
-        <div class="training-item" id="item-12">
-            <div class="training-header"><div class="training-title"><span class="week-badge">Week 12</span> Apply & Interview Prep</div></div>
-            <div class="training-meta"><span class="meta-chip">📺 2 hrs</span><span class="meta-chip">🟢 Beginner</span><span class="meta-chip">📝 Apply to 10+ GenAI roles</span></div>
-            <div class="training-desc">Apply to Bengaluru GenAI roles (Deloitte, EY, Capgemini, Databricks, Stripe, etc.). Practice agent design, eval, and system design interviews.</div>
-            <div class="training-links">
-                <a href="https://southasiacareers.deloitte.com/job/Bengaluru-Senior-Consultant-Generative-AI-Bengaluru-Engineering-Platform-Development-%26-Integration/59415344" class="link-btn" target="_blank" rel="noopener">💼 Deloitte JD</a>
-                <a href="https://careers.ey.com/ey/job/Bengaluru-MS-FDL-Senior-AI-Engineering-KA-560016/1462104333" class="link-btn" target="_blank" rel="noopener">💼 EY JD</a>
-            </div>
-            <div class="checkbox-row"><input type="checkbox" id="cb-12" onchange="updateProgress()"><label for="cb-12">Mark complete</label></div>
-        </div>
-    </section>
-
-    <footer>
-        <h3>Sources (all verified, Dec 2026)</h3>
+    <footer id="sources">
+        <h3>Sources (verified, Dec 2026)</h3>
         <ul>
-            <li><a href="https://skillenai.com/data/role/genai-engineer/bengaluru" class="source-link" target="_blank" rel="noopener">Skillenai — GenAI Engineer Bengaluru (90-day postings, Dec 2026)</a></li>
-            <li><a href="https://thegenioprep.com/jobs/generative-ai-jobs-in-bengaluru" class="source-link" target="_blank" rel="noopener">GenioPrep — 281 GenAI jobs in Bengaluru (Dec 2026)</a></li>
+            <li><a href="https://skillenai.com/data/role/genai-engineer/bengaluru" class="source-link" target="_blank" rel="noopener">Skillenai — GenAI Engineer Bengaluru (90-day postings)</a></li>
+            <li><a href="https://thegenioprep.com/jobs/generative-ai-jobs-in-bengaluru" class="source-link" target="_blank" rel="noopener">GenioPrep — 281 GenAI jobs in Bengaluru</a></li>
             <li><a href="https://jobspiq.in/skills/generative-ai" class="source-link" target="_blank" rel="noopener">Jobspiq — 7,060 GenAI listings in India</a></li>
             <li><a href="https://jobspiq.in/blog/state-of-tech-hiring-2026-11" class="source-link" target="_blank" rel="noopener">Jobspiq — State of Tech Hiring India (Nov 2026)</a></li>
             <li><a href="https://hyrezy.com/reports/genai-skills-india-2026" class="source-link" target="_blank" rel="noopener">HyrEzy — GenAI Skills India Talent Pool 2026</a></li>
@@ -492,36 +743,154 @@
             <li><a href="https://careers.ey.com/ey/job/Bengaluru-EY-GDS-Consulting-AIA-Mistral-Agentic-AI-Developer-Senior-Manager-KA-560048/1457658633" class="source-link" target="_blank" rel="noopener">EY — AI Eng Architect Mistral Agentic AI JD</a></li>
         </ul>
         <div class="disclaimer">
-            <strong>Disclaimer:</strong> All statistics and job data are from the sources cited above, accessed December 2026. Video links are free YouTube resources from real channels — if any link breaks, search the channel name + topic on YouTube. Some salary figures are employee-reported (AmbitionBox) and may not reflect offer data. The training plan assumes ~10 hours/week; adjust based on your availability. This page is generated for personal career planning — verify all job details on official company career pages before applying.
+            <strong>Disclaimer:</strong> Market stats and job descriptions are from the sources above (December 2026). Training progress and notes save locally in your browser via <code>localStorage</code>.
         </div>
     </footer>
 
-    <script>
-        const totalItems = 12;
-        let completed = 0;
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        function updateProgress() {
-            completed = 0;
-            for (let i = 1; i <= totalItems; i++) {
+    <script>
+        const TOTAL_WEEKS = 12;
+        const GAP_WEEKS = [1, 2, 3, 5, 6, 7];
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._timer);
+            t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        function computeProgress() {
+            let completed = 0;
+            let remainingHours = 0;
+            let gapsClosed = 0;
+
+            for (let i = 1; i <= TOTAL_WEEKS; i++) {
                 const cb = document.getElementById('cb-' + i);
+                const card = document.getElementById('item-' + i);
+                const hrs = parseInt(card.dataset.hours || '0', 10);
                 if (cb.checked) {
                     completed++;
+                    card.classList.add('is-completed');
                     localStorage.setItem('cb-' + i, 'true');
+                    if (GAP_WEEKS.includes(i)) gapsClosed++;
                 } else {
+                    remainingHours += hrs;
+                    card.classList.remove('is-completed');
                     localStorage.setItem('cb-' + i, 'false');
                 }
             }
-            const pct = Math.round((completed / totalItems) * 100);
+
+            const pct = Math.round((completed / TOTAL_WEEKS) * 100);
             document.getElementById('progress-bar').style.width = pct + '%';
-            document.getElementById('progress-text').textContent = pct + '% complete (' + completed + '/' + totalItems + ' modules)';
+            document.getElementById('progress-text').textContent = `${pct}% (${completed}/${TOTAL_WEEKS})`;
+            document.getElementById('hours-remaining').textContent = remainingHours === 0
+                ? 'All 28 roadmap study hours completed!'
+                : `~${remainingHours} study hours remaining`;
+
+            const readiness = Math.min(100, Math.round(((9 + 0.5 + (gapsClosed / GAP_WEEKS.length) * 5.5) / 15) * 100));
+            const openGaps = GAP_WEEKS.length - gapsClosed;
+            document.getElementById('readiness-bar').style.width = readiness + '%';
+            document.getElementById('readiness-text').textContent = `${readiness}% Ready`;
+            document.getElementById('nav-readiness').textContent = `Readiness: ${readiness}%`;
+            document.getElementById('readiness-sub').textContent = openGaps === 0
+                ? '15/15 target market skills covered!'
+                : `${gapsClosed} gap modules done · ${openGaps} critical modules remaining`;
+            applyWeekFilters();
         }
 
-        for (let i = 1; i <= totalItems; i++) {
-            const cb = document.getElementById('cb-' + i);
-            const saved = localStorage.getItem('cb-' + i);
-            if (saved === 'true') cb.checked = true;
+        let activeSkillFilter = 'all';
+        function applySkillFilters() {
+            const q = (document.getElementById('skill-search').value || '').trim().toLowerCase();
+            document.querySelectorAll('#skills-tbody tr').forEach((row) => {
+                const status = row.dataset.status;
+                const matchesFilter = activeSkillFilter === 'all' || status === activeSkillFilter;
+                const matchesQuery = !q || row.textContent.toLowerCase().includes(q) || (row.dataset.search || '').includes(q);
+                row.classList.toggle('hidden-row', !(matchesFilter && matchesQuery));
+            });
         }
-        updateProgress();
+
+        let activeWeekFilter = 'all';
+        function applyWeekFilters() {
+            const q = (document.getElementById('week-search').value || '').trim().toLowerCase();
+            document.querySelectorAll('#training-grid .training-item').forEach((card) => {
+                const done = card.classList.contains('is-completed');
+                const level = card.dataset.level;
+                const matchesFilter = activeWeekFilter === 'all'
+                    || (activeWeekFilter === 'done' && done)
+                    || (activeWeekFilter === 'todo' && !done)
+                    || activeWeekFilter === level;
+                const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+                card.classList.toggle('hidden-card', !(matchesFilter && matchesQuery));
+            });
+        }
+
+        for (let i = 1; i <= TOTAL_WEEKS; i++) {
+            const cb = document.getElementById('cb-' + i);
+            if (localStorage.getItem('cb-' + i) === 'true') cb.checked = true;
+            cb.addEventListener('change', computeProgress);
+
+            const noteEl = document.getElementById('note-' + i);
+            const savedNote = localStorage.getItem('note-' + i);
+            if (savedNote) noteEl.value = savedNote;
+            noteEl.addEventListener('input', () => localStorage.setItem('note-' + i, noteEl.value));
+        }
+
+        document.querySelectorAll('[data-skill-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-skill-filter]').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeSkillFilter = btn.dataset.skillFilter;
+                applySkillFilters();
+            });
+        });
+        document.getElementById('skill-search').addEventListener('input', applySkillFilters);
+
+        document.querySelectorAll('[data-week-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-week-filter]').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeWeekFilter = btn.dataset.weekFilter;
+                applyWeekFilters();
+            });
+        });
+        document.getElementById('week-search').addEventListener('input', applyWeekFilters);
+
+        document.querySelectorAll('.note-toggle').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const box = document.getElementById('note-box-' + btn.dataset.note);
+                box.classList.toggle('open');
+            });
+        });
+
+        document.getElementById('export-btn').addEventListener('click', async () => {
+            const lines = ['# GenAI Career Coach Progress'];
+            for (let i = 1; i <= TOTAL_WEEKS; i++) {
+                const cb = document.getElementById('cb-' + i);
+                const title = document.querySelector(`#item-${i} .training-title`)?.textContent.trim();
+                const note = (document.getElementById('note-' + i)?.value || '').trim();
+                lines.push(`- [${cb.checked ? 'x' : ' '}] ${title}${note ? ` — Note: ${note}` : ''}`);
+            }
+            const md = lines.join('\n');
+            try {
+                await navigator.clipboard.writeText(md);
+                showToast('Study summary copied to clipboard');
+            } catch {
+                showToast('Summary prepared (clipboard permission unavailable)');
+            }
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            for (let i = 1; i <= TOTAL_WEEKS; i++) {
+                localStorage.removeItem('cb-' + i);
+                document.getElementById('cb-' + i).checked = false;
+            }
+            computeProgress();
+            showToast('Roadmap progress reset');
+        });
+
+        computeProgress();
     </script>
 </body>
 </html>
