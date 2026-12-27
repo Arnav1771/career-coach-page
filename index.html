@@ -28,12 +28,33 @@
             --violet: #a78bfa;
             --border: #1e293b;
             --border-hover: #334155;
+            --nav-bg: rgba(8, 12, 20, 0.92);
             --gradient: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 50%, #8b5cf6 100%);
             --shadow: 0 8px 30px -8px rgba(0, 0, 0, 0.55);
             --radius: 0.95rem;
             --radius-sm: 0.55rem;
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+        }
+        html[data-theme="light"] {
+            --bg: #f8fafc;
+            --bg-elevated: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --bg-sidebar: #f1f5f9;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --text-dim: #64748b;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --accent: #16a34a;
+            --warning: #ca8a04;
+            --danger: #dc2626;
+            --violet: #7c3aed;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --nav-bg: rgba(248, 250, 252, 0.92);
+            --shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.12);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -67,7 +88,7 @@
             position: sticky;
             top: 0;
             z-index: 120;
-            background: rgba(8, 12, 20, 0.92);
+            background: var(--nav-bg);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
         }
@@ -412,7 +433,7 @@
         .disclaimer { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.74rem; color: var(--text-dim); }
         .toast {
             position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 200;
-            background: #0f172a; border: 1px solid var(--primary); color: var(--text);
+            background: var(--bg-card); border: 1px solid var(--primary); color: var(--text);
             padding: 0.65rem 1rem; border-radius: 0.6rem; font-size: 0.82rem;
             box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); transition: all 0.25s; pointer-events: none;
         }
@@ -440,6 +461,55 @@
             .training-links { flex-direction: column; align-items: stretch; }
             .link-btn { width: 100%; justify-content: center; }
         }
+        .nav-right { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+        .theme-btn {
+            background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+            border-radius: 999px; padding: 0.34rem 0.68rem; font-size: 0.78rem; font-weight: 600;
+            cursor: pointer; transition: all 0.2s; font-family: var(--font-sans); white-space: nowrap;
+        }
+        .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .coach-panel {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1rem;
+        }
+        .coach-textarea {
+            width: 100%; min-height: 128px; background: var(--bg-elevated); color: var(--text);
+            border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem 0.9rem;
+            font-family: var(--font-sans); font-size: 0.85rem; line-height: 1.5; resize: vertical; outline: none;
+        }
+        .coach-textarea:focus, .tracker-input:focus, .tracker-select:focus { border-color: var(--primary); }
+        .resume-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+        .kw-group { margin-top: 0.85rem; }
+        .kw-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.04em; }
+        .kw-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .kw-hit { background: rgba(34, 197, 94, 0.14); color: var(--accent); border: 1px solid rgba(34, 197, 94, 0.35); font-size: 0.74rem; font-weight: 600; padding: 0.22rem 0.55rem; border-radius: 999px; font-family: var(--font-mono); }
+        .kw-miss { background: rgba(239, 68, 68, 0.14); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.35); font-size: 0.74rem; font-weight: 600; padding: 0.22rem 0.55rem; border-radius: 999px; font-family: var(--font-mono); }
+        .iq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.85rem; }
+        .iq-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.05rem 1.15rem; }
+        .iq-card.hidden-card { display: none; }
+        .iq-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.45rem; }
+        .iq-q { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+        .iq-ans { display: none; margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px dashed var(--border); font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+        .iq-ans.open { display: block; }
+        .gen-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+        .gen-gaps { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+        .gap-pill-check { display: inline-flex; align-items: center; gap: 0.38rem; background: var(--bg-elevated); border: 1px solid var(--border); padding: 0.34rem 0.68rem; border-radius: 999px; font-size: 0.77rem; cursor: pointer; color: var(--text); }
+        .gen-plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem; }
+        .gen-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem; }
+        .tracker-add { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+        .tracker-input, .tracker-select {
+            background: var(--bg-elevated); color: var(--text); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); padding: 0.44rem 0.7rem; font-size: 0.82rem; outline: none; font-family: var(--font-sans);
+        }
+        .tracker-input { flex: 1; min-width: 165px; }
+        @media (max-width: 640px) {
+            .nav-links {
+                display: flex; order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap;
+                padding-top: 0.25rem; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+            }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-pill { white-space: nowrap; }
+        }
     </style>
 </head>
 <body>
@@ -454,9 +524,16 @@
                 <a href="#skills" class="nav-pill">Skills Matrix</a>
                 <a href="#gaps" class="nav-pill">Gap Strategy</a>
                 <a href="#roadmap" class="nav-pill">12-Week Plan</a>
+                <a href="#resume-checker" class="nav-pill">Resume Check</a>
+                <a href="#interview-prep" class="nav-pill">Interview Prep</a>
+                <a href="#roadmap-generator" class="nav-pill">Plan Generator</a>
+                <a href="#company-tracker" class="nav-pill">Companies</a>
                 <a href="#sources" class="nav-pill">Sources</a>
             </div>
-            <div class="nav-readiness" id="nav-readiness">Readiness: 53%</div>
+            <div class="nav-right">
+                <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark or light theme">☀️ Light</button>
+                <div class="nav-readiness" id="nav-readiness">Readiness: 53%</div>
+            </div>
         </div>
     </nav>
 
@@ -724,6 +801,91 @@
                 </div>
             </div>
         </section>
+
+        <section id="resume-checker">
+            <h2 class="section-title"><span class="section-icon">📄</span> Resume Match Checker</h2>
+            <p class="section-subtitle">Paste your resume text to score keyword and stack alignment against Bengaluru GenAI Engineer JDs (Dec 2026 baseline).</p>
+            <div class="coach-panel">
+                <textarea id="resume-input" class="coach-textarea" placeholder="Paste your resume summary, skills, and project bullets here..."></textarea>
+                <div class="controls-bar" style="margin-top: 0.75rem; margin-bottom: 0;">
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary" id="analyze-resume-btn">Analyze Resume</button>
+                        <button type="button" class="btn btn-ghost" id="sample-resume-btn">Load Sample Resume</button>
+                    </div>
+                    <button type="button" class="btn btn-ghost" id="sync-gaps-btn">Send Missing Skills to Plan Generator</button>
+                </div>
+                <div id="resume-results" class="resume-metrics">
+                    <div class="stat-card"><div class="stat-value" id="resume-score">--</div><div class="stat-label">JD Match Score</div></div>
+                    <div class="stat-card"><div class="stat-value" id="resume-matched-count">0 / 15</div><div class="stat-label">Market Skills Detected</div></div>
+                    <div class="stat-card"><div class="stat-value" id="resume-tier">Paste Resume</div><div class="stat-label">Shortlist Readiness</div></div>
+                </div>
+                <div class="kw-group"><div class="kw-label">Matched Keywords</div><div id="resume-hits" class="kw-list"><span style="color:var(--text-dim);font-size:0.8rem;">Run analysis to inspect matched JD skills.</span></div></div>
+                <div class="kw-group"><div class="kw-label">Missing / Priority Additions</div><div id="resume-misses" class="kw-list"><span style="color:var(--text-dim);font-size:0.8rem;">Missing high-frequency GenAI skills appear here.</span></div></div>
+            </div>
+        </section>
+
+        <section id="interview-prep">
+            <h2 class="section-title"><span class="section-icon">🎯</span> GenAI Interview Prep Bank</h2>
+            <p class="section-subtitle">Practice high-frequency Bengaluru GenAI Engineer questions filtered by difficulty level.</p>
+            <div class="controls-bar">
+                <div class="chip-row" id="iq-filters">
+                    <button type="button" class="chip active" data-iq-diff="all">All Levels (12)</button>
+                    <button type="button" class="chip" data-iq-diff="easy">Easy (4)</button>
+                    <button type="button" class="chip" data-iq-diff="medium">Medium (4)</button>
+                    <button type="button" class="chip" data-iq-diff="hard">Hard (4)</button>
+                </div>
+                <input type="search" id="iq-search" class="search-input" placeholder="Search questions (e.g. RAG, vLLM, evals)...">
+            </div>
+            <div class="iq-grid" id="iq-grid"></div>
+        </section>
+
+        <section id="roadmap-generator">
+            <h2 class="section-title"><span class="section-icon">🧭</span> Adaptive 12-Week Plan Generator</h2>
+            <p class="section-subtitle">Select the skill gaps you want to prioritize and pick your weekly study pace to generate a focused 12-week schedule.</p>
+            <div class="coach-panel">
+                <div class="gen-controls">
+                    <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                        <label for="gen-pace" style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">Weekly Pace:</label>
+                        <select id="gen-pace" class="tracker-select">
+                            <option value="8">Light (8 hrs/wk)</option>
+                            <option value="10" selected>Standard (10 hrs/wk)</option>
+                            <option value="15">Intensive (15 hrs/wk)</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="copy-custom-plan-btn">Copy Custom Plan</button>
+                </div>
+                <div class="kw-label">Active Skill Gaps to Prioritize</div>
+                <div class="gen-gaps" id="gen-gaps"></div>
+                <div class="gen-plan-grid" id="gen-plan-output"></div>
+            </div>
+        </section>
+
+        <section id="company-tracker">
+            <h2 class="section-title"><span class="section-icon">🏢</span> Bengaluru GenAI Company Tracker</h2>
+            <p class="section-subtitle">Track hiring employers and application statuses locally in your browser (<span id="tracker-summary">Saved locally</span>).</p>
+            <div class="controls-bar">
+                <div class="chip-row" id="tracker-filters">
+                    <button type="button" class="chip active" data-tr-status="all">All</button>
+                    <button type="button" class="chip" data-tr-status="Saved">Saved</button>
+                    <button type="button" class="chip" data-tr-status="Applied">Applied</button>
+                    <button type="button" class="chip" data-tr-status="Interviewing">Interviewing</button>
+                    <button type="button" class="chip" data-tr-status="Offer">Offer</button>
+                </div>
+            </div>
+            <div class="tracker-add">
+                <input type="text" id="tracker-new-company" class="tracker-input" placeholder="Company name (e.g. Krutrim, Sarvam)...">
+                <input type="text" id="tracker-new-role" class="tracker-input" placeholder="Role &amp; Mode (e.g. GenAI Eng · Bengaluru)">
+                <button type="button" class="btn btn-primary" id="tracker-add-btn">+ Add Company</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Company</th><th>Role &amp; Stack Focus</th><th>Band / Focus</th><th>Status</th><th>Apply</th></tr>
+                    </thead>
+                    <tbody id="company-tracker-tbody"></tbody>
+                </table>
+            </div>
+        </section>
     </div>
 
     <footer id="sources">
@@ -891,6 +1053,241 @@
         });
 
         computeProgress();
+
+        const THEME_KEY = 'cc_theme';
+        const themeBtn = document.getElementById('theme-toggle');
+        function applyTheme(mode) {
+            const m = mode === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', m);
+            localStorage.setItem(THEME_KEY, m);
+            themeBtn.textContent = m === 'light' ? '🌙 Dark' : '☀️ Light';
+        }
+        applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+        themeBtn.addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            applyTheme(cur === 'dark' ? 'light' : 'dark');
+        });
+
+        const JD_SKILLS = [
+            { id: 'python', label: 'Python', weight: 10, rx: /\bpython\b/i },
+            { id: 'pytorch', label: 'PyTorch / DL', weight: 8, rx: /\b(pytorch|tensorflow|deep learning)\b/i },
+            { id: 'llm', label: 'LLM APIs', weight: 9, rx: /\b(llm|openai|gemini|anthropic|claude|gpt-?4|mistral)\b/i },
+            { id: 'langchain', label: 'LangChain / LlamaIndex', weight: 9, rx: /\b(langchain|llamaindex|lcel)\b/i, gap: 'langchain' },
+            { id: 'rag', label: 'RAG & Embeddings', weight: 10, rx: /\b(rag|retrieval|embedding|hybrid search|rerank)/i },
+            { id: 'vectordb', label: 'Vector DBs (Pinecone/Qdrant/pgvector)', weight: 8, rx: /\b(pinecone|weaviate|qdrant|chroma|pgvector|faiss|milvus)\b/i, gap: 'vectordb' },
+            { id: 'prompt', label: 'Prompt Engineering', weight: 6, rx: /\b(prompt engineering|few-shot|structured output|json mode)\b/i },
+            { id: 'fastapi', label: 'FastAPI / REST APIs', weight: 6, rx: /\b(fastapi|flask|rest api|uvicorn)\b/i },
+            { id: 'docker', label: 'Docker & Containers', weight: 7, rx: /\b(docker|container)/i },
+            { id: 'k8s', label: 'Kubernetes', weight: 7, rx: /\b(kubernetes|k8s|helm)\b/i, gap: 'k8s' },
+            { id: 'cloud', label: 'AWS / GCP / Azure Cloud', weight: 7, rx: /\b(aws|bedrock|sagemaker|gcp|vertex|azure|oracle cloud)\b/i, gap: 'cloud' },
+            { id: 'agents', label: 'Agentic Frameworks (LangGraph/CrewAI)', weight: 9, rx: /\b(langgraph|crewai|autogen|multi-?agent|tool calling|mcp)\b/i, gap: 'agents' },
+            { id: 'vllm', label: 'Model Serving (vLLM/TGI/Ollama)', weight: 8, rx: /\b(vllm|tgi|triton|ollama|tensorrt|quantization)\b/i, gap: 'vllm' },
+            { id: 'evals', label: 'Guardrails & Evals (RAGAS)', weight: 7, rx: /\b(ragas|trulens|langsmith|guardrails|evals?|hallucination)\b/i, gap: 'evals' },
+            { id: 'sql', label: 'SQL / PostgreSQL', weight: 6, rx: /\b(sql|postgres|postgresql|sqlite)\b/i },
+        ];
+
+        const resumeInput = document.getElementById('resume-input');
+        let lastMissingGaps = [];
+        function analyzeResume() {
+            const text = (resumeInput.value || '').trim();
+            if (!text) {
+                document.getElementById('resume-score').textContent = '--';
+                document.getElementById('resume-matched-count').textContent = `0 / ${JD_SKILLS.length}`;
+                document.getElementById('resume-tier').textContent = 'Paste Resume';
+                return;
+            }
+            let gotWeight = 0, totalWeight = 0;
+            const hits = [], misses = [], missGaps = [];
+            JD_SKILLS.forEach((s) => {
+                totalWeight += s.weight;
+                if (s.rx.test(text)) { gotWeight += s.weight; hits.push(s.label); }
+                else { misses.push(s.label); if (s.gap) missGaps.push(s.gap); }
+            });
+            lastMissingGaps = missGaps;
+            const score = Math.round((gotWeight / totalWeight) * 100);
+            document.getElementById('resume-score').textContent = `${score}%`;
+            document.getElementById('resume-matched-count').textContent = `${hits.length} / ${JD_SKILLS.length}`;
+            document.getElementById('resume-tier').textContent = score >= 75 ? 'Strong Match' : score >= 50 ? 'Borderline (Close Gaps)' : 'Needs Upskilling';
+            document.getElementById('resume-hits').innerHTML = hits.length ? hits.map((h) => `<span class="kw-hit">${h}</span>`).join('') : '<span class="kw-miss">No core GenAI keywords matched yet</span>';
+            document.getElementById('resume-misses').innerHTML = misses.length ? misses.map((m) => `<span class="kw-miss">${m}</span>`).join('') : '<span class="kw-hit">All 15 JD skills covered!</span>';
+        }
+        document.getElementById('analyze-resume-btn').addEventListener('click', analyzeResume);
+        resumeInput.addEventListener('input', analyzeResume);
+        document.getElementById('sample-resume-btn').addEventListener('click', () => {
+            resumeInput.value = 'Backend & AI Engineer skilled in Python, FastAPI, Docker, PostgreSQL, OpenAI and Gemini LLM APIs, prompt engineering, RAG pipelines with pgvector embeddings, and PyTorch.';
+            analyzeResume();
+            showToast('Loaded sample profile & scored');
+        });
+        document.getElementById('sync-gaps-btn').addEventListener('click', () => {
+            if (!resumeInput.value.trim()) analyzeResume();
+            document.querySelectorAll('#gen-gaps input[type="checkbox"]').forEach((cb) => {
+                if (lastMissingGaps.length) cb.checked = lastMissingGaps.includes(cb.value);
+            });
+            renderGeneratedPlan();
+            document.getElementById('roadmap-generator').scrollIntoView({ behavior: 'smooth' });
+            showToast('Synced resume gaps to Plan Generator');
+        });
+
+        const INTERVIEW_QS = [
+            { diff: 'easy', tag: 'RAG Basics', q: 'Why do we split documents into overlapping chunks before generating embeddings?', a: 'Overlapping windows (e.g. 400 tokens with 15% overlap) keep boundary sentences and entity references intact across chunks so retrieval does not drop context mid-thought.' },
+            { diff: 'easy', tag: 'Embeddings', q: 'When should you prefer Cosine Similarity vs BM25 lexical search?', a: 'Cosine captures semantic paraphrases while BM25 excels on exact IDs, acronyms, error codes, and SKU strings. Production RAG uses Hybrid Search + RRF + Cross-Encoder reranking.' },
+            { diff: 'easy', tag: 'Prompting', q: 'How do you enforce reliable JSON outputs from an LLM in backend services?', a: 'Use schema-constrained decoding (Structured Outputs / tool schemas), low temperature, strict Pydantic validation, and bounded schema-guided retries.' },
+            { diff: 'easy', tag: 'Foundations', q: 'What is the trade-off between RAG and fine-tuning?', a: 'RAG grounds dynamic/private facts cleanly with citations and instant updates; fine-tuning adapts tone, format compliance, or specialized domain syntax at higher data cost.' },
+            { diff: 'medium', tag: 'LangGraph', q: 'How do cyclic state graphs prevent infinite tool loops in AI agents?', a: 'Define explicit typed state, max iteration counters, tool-timeout budgets, deterministic fallback nodes, and human-in-the-loop checkpoints for mutating tools.' },
+            { diff: 'medium', tag: 'Evaluation', q: 'How do you evaluate a RAG pipeline without reading every response manually?', a: 'Track offline golden sets with RAGAS metrics (Faithfulness, Answer Relevance, Context Precision/Recall) plus online latency, guardrail block rates, and user thumbs signals.' },
+            { diff: 'medium', tag: 'Security', q: 'How do you mitigate indirect prompt injection inside retrieved docs or web pages?', a: 'Separate system instructions from untrusted data delimiters, strip/sanitize retrieved HTML, enforce least-privilege tool allowlists, and gate external side effects behind policy checks.' },
+            { diff: 'medium', tag: 'FastAPI', q: 'Why use SSE streaming and async queues for multi-step GenAI endpoints?', a: 'LLM tool chains can take 3–20s; async worker pools avoid blocking FastAPI event loops while SSE delivers incremental token and tool progress to keep UX responsive.' },
+            { diff: 'hard', tag: 'vLLM', q: 'How does PagedAttention in vLLM improve GPU throughput vs naive KV caching?', a: 'Naive static KV allocation wastes up to 60–80% VRAM on fragmentation; PagedAttention splits KV caches into non-contiguous virtual blocks, enabling continuous batching and higher concurrency.' },
+            { diff: 'hard', tag: 'Architecture', q: 'Design a multi-model router that cuts LLM spend by 60% without hurting accuracy.', a: 'Route simple classification/extraction to fast lightweight models (e.g. Flash Lite / quantized 8B on vLLM), escalate complex reasoning via confidence/verifier thresholds, and enable prompt prefix caching.' },
+            { diff: 'hard', tag: 'Kubernetes', q: 'How do you autoscale self-hosted GPU inference pods on EKS/GKE safely?', a: 'Scale HPA/KEDA on request queue depth and KV-cache utilization rather than CPU%, pre-warm model weights on NVMe node pools, and bake graceful draining into readiness probes.' },
+            { diff: 'hard', tag: 'Reliability', q: 'A production agent silently hallucinates SQL filters on 4% of queries. How do you fix it systematically?', a: 'Introduce schema-aware AST SQL validation, read-only DB views, row-limit guards, replay those failure traces into a regression eval suite, and require explanatory dry-run previews on complex joins.' },
+        ];
+        let activeIqDiff = 'all';
+        const iqGrid = document.getElementById('iq-grid');
+        iqGrid.innerHTML = INTERVIEW_QS.map((item, idx) => `
+            <article class="iq-card" data-iq-diff="${item.diff}">
+                <div class="iq-top">
+                    <span class="badge-pill ${item.diff === 'easy' ? 'badge-have' : item.diff === 'medium' ? 'badge-partial' : 'badge-missing'}">${item.diff.toUpperCase()}</span>
+                    <span class="meta-chip">${item.tag}</span>
+                </div>
+                <div class="iq-q">${item.q}</div>
+                <button type="button" class="note-toggle" data-iq-ans="${idx}" style="margin-top:0.65rem;">Reveal Model Answer</button>
+                <div class="iq-ans" id="iq-ans-${idx}">${item.a}</div>
+            </article>
+        `).join('');
+        function applyIqFilters() {
+            const q = (document.getElementById('iq-search').value || '').trim().toLowerCase();
+            document.querySelectorAll('#iq-grid .iq-card').forEach((card) => {
+                const matchDiff = activeIqDiff === 'all' || card.dataset.iqDiff === activeIqDiff;
+                const matchQ = !q || card.textContent.toLowerCase().includes(q);
+                card.classList.toggle('hidden-card', !(matchDiff && matchQ));
+            });
+        }
+        document.querySelectorAll('[data-iq-diff]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-iq-diff]').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeIqDiff = btn.dataset.iqDiff;
+                applyIqFilters();
+            });
+        });
+        document.getElementById('iq-search').addEventListener('input', applyIqFilters);
+        iqGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-iq-ans]');
+            if (!btn) return;
+            const ans = document.getElementById('iq-ans-' + btn.dataset.iqAns);
+            const open = ans.classList.toggle('open');
+            btn.textContent = open ? 'Hide Answer' : 'Reveal Model Answer';
+        });
+
+        const GAP_TRACKS = [
+            { id: 'langchain', label: 'LangChain & LCEL', checked: true, phase: 'Foundations', tasks: 'Build structured output chains & hybrid RAG retriever' },
+            { id: 'vectordb', label: 'Vector DBs (Pinecone / pgvector)', checked: true, phase: 'Retrieval', tasks: 'Index chunks, tune metadata filters & rerank top-k' },
+            { id: 'agents', label: 'Agentic AI (LangGraph / CrewAI)', checked: true, phase: 'Agents', tasks: 'Ship cyclic tool-calling agent with checkpoints & retries' },
+            { id: 'evals', label: 'Guardrails & RAGAS Evals', checked: true, phase: 'Reliability', tasks: 'Automate faithfulness evals & injection defense' },
+            { id: 'vllm', label: 'vLLM & Model Serving', checked: true, phase: 'Infra', tasks: 'Benchmark quantized 8B/14B models & streaming throughput' },
+            { id: 'k8s', label: 'Kubernetes & Helm', checked: true, phase: 'Deployment', tasks: 'Containerize FastAPI + Redis + GPU/HPA manifests' },
+            { id: 'cloud', label: 'AWS Bedrock / GCP Vertex / OCI', checked: true, phase: 'Cloud', tasks: 'Deploy managed inference with IAM & cost alarms' },
+        ];
+        document.getElementById('gen-gaps').innerHTML = GAP_TRACKS.map((g) => `
+            <label class="gap-pill-check"><input type="checkbox" value="${g.id}" ${g.checked ? 'checked' : ''}><span>${g.label}</span></label>
+        `).join('');
+        function buildGeneratedPlan() {
+            const pace = Number(document.getElementById('gen-pace').value || 10);
+            const selected = [...document.querySelectorAll('#gen-gaps input:checked')].map((el) => GAP_TRACKS.find((g) => g.id === el.value)).filter(Boolean);
+            const pool = selected.length ? selected : GAP_TRACKS.slice(0, 3);
+            const plan = [];
+            for (let w = 1; w <= 12; w++) {
+                if (w <= 9) {
+                    const track = pool[(w - 1) % pool.length];
+                    plan.push({ week: w, focus: `${track.phase}: ${track.label}`, detail: `${track.tasks} (~${pace} hrs)` });
+                } else if (w === 10) {
+                    plan.push({ week: 10, focus: 'Capstone Integration', detail: `Combine ${pool.slice(0, 3).map((p) => p.phase).join(' + ')} with CI tests (~${pace} hrs)` });
+                } else if (w === 11) {
+                    plan.push({ week: 11, focus: 'Observability & Load Test', detail: `Bench latency/cost, add eval regression suite (~${pace} hrs)` });
+                } else {
+                    plan.push({ week: 12, focus: 'Mock Interviews & Applications', detail: `Apply to 10+ Bengaluru JDs & drill system design (~${pace} hrs)` });
+                }
+            }
+            return plan;
+        }
+        function renderGeneratedPlan() {
+            const plan = buildGeneratedPlan();
+            document.getElementById('gen-plan-output').innerHTML = plan.map((p) => `
+                <div class="gen-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+                        <span class="week-badge">Week ${p.week}</span>
+                    </div>
+                    <div style="font-weight:600;font-size:0.86rem;margin-bottom:0.25rem;">${p.focus}</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">${p.detail}</div>
+                </div>
+            `).join('');
+        }
+        document.getElementById('gen-gaps').addEventListener('change', renderGeneratedPlan);
+        document.getElementById('gen-pace').addEventListener('change', renderGeneratedPlan);
+        document.getElementById('copy-custom-plan-btn').addEventListener('click', async () => {
+            const md = ['# Custom 12-Week GenAI Learning Plan', ...buildGeneratedPlan().map((p) => `- Week ${p.week}: ${p.focus} — ${p.detail}`)].join('\n');
+            try { await navigator.clipboard.writeText(md); showToast('Custom 12-week plan copied'); }
+            catch { showToast('Custom plan generated'); }
+        });
+        renderGeneratedPlan();
+
+        const TRACKER_KEY = 'cc_company_tracker';
+        const DEFAULT_COMPANIES = [
+            { id: 'accenture', name: 'Accenture', role: 'GenAI & Agentic Platform Engineer · Bengaluru', focus: '₹12–22 LPA · RAG + Cloud', status: 'Saved', url: 'https://www.accenture.com/in-en/careers' },
+            { id: 'deloitte', name: 'Deloitte', role: 'Senior Consultant - Generative AI Engineering', focus: '₹14–24 LPA · Enterprise LLM', status: 'Saved', url: 'https://southasiacareers.deloitte.com/job/Bengaluru-Senior-Consultant-Generative-AI-Bengaluru-Engineering-Platform-Development-%26-Integration/59415344' },
+            { id: 'databricks', name: 'Databricks', role: 'Solutions / GenAI Engineer · Bengaluru', focus: 'Vector Search · Lakehouse AI', status: 'Saved', url: 'https://www.databricks.com/company/careers' },
+            { id: 'ey', name: 'EY GDS', role: 'AI Engineering Architect - Mistral & Agents', focus: '₹15–26 LPA · Multi-Agent', status: 'Saved', url: 'https://careers.ey.com/ey/job/Bengaluru-EY-GDS-Consulting-AIA-Mistral-Agentic-AI-Developer-Senior-Manager-KA-560048/1457658633' },
+            { id: 'capgemini', name: 'Capgemini', role: 'Agentic AI Lead · Bengaluru', focus: 'LangGraph · FastAPI · K8s', status: 'Saved', url: 'https://careers.capgemini.com/job/Bangalore-Agentic-AI-Lead/1460993933' },
+            { id: 'applied', name: 'Applied Materials', role: 'Senior AI Engineer - Agentic AI · Bengaluru', focus: 'RAG + Tool Use · Hybrid', status: 'Saved', url: 'https://jobs.appliedmaterials.com/job/bengaluru/senior-ai-engineer-agentic-ai/95/101025971776' },
+        ];
+        let companies = JSON.parse(localStorage.getItem(TRACKER_KEY) || 'null') || DEFAULT_COMPANIES;
+        let activeTrackerStatus = 'all';
+        function saveCompanies() { localStorage.setItem(TRACKER_KEY, JSON.stringify(companies)); }
+        function renderCompanies() {
+            const tbody = document.getElementById('company-tracker-tbody');
+            const counts = { Saved: 0, Applied: 0, Interviewing: 0, Offer: 0 };
+            companies.forEach((c) => { counts[c.status] = (counts[c.status] || 0) + 1; });
+            document.getElementById('tracker-summary').textContent = `Applied: ${counts.Applied} · Interviewing: ${counts.Interviewing} · Offer: ${counts.Offer}`;
+            const escHtml = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            tbody.innerHTML = companies.filter((c) => activeTrackerStatus === 'all' || c.status === activeTrackerStatus).map((c) => `
+                <tr>
+                    <td data-label="Company"><strong>${escHtml(c.name)}</strong></td>
+                    <td data-label="Role & Focus">${escHtml(c.role)}</td>
+                    <td data-label="Focus"><span class="meta-chip">${escHtml(c.focus)}</span></td>
+                    <td data-label="Status">
+                        <select class="tracker-select" data-company-id="${escHtml(c.id)}">
+                            ${['Saved', 'Applied', 'Interviewing', 'Offer'].map((st) => `<option value="${st}" ${c.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td data-label="Apply">${c.url ? `<a href="${escHtml(c.url)}" class="link-btn" target="_blank" rel="noopener">Open JD ↗</a>` : '<span style="color:var(--text-dim);font-size:0.8rem;">Custom</span>'}</td>
+                </tr>
+            `).join('');
+        }
+        document.getElementById('company-tracker-tbody').addEventListener('change', (e) => {
+            const sel = e.target.closest('[data-company-id]');
+            if (!sel) return;
+            const c = companies.find((x) => x.id === sel.dataset.companyId);
+            if (c) { c.status = sel.value; saveCompanies(); renderCompanies(); showToast(`${c.name} marked ${c.status}`); }
+        });
+        document.querySelectorAll('[data-tr-status]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-tr-status]').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeTrackerStatus = btn.dataset.trStatus;
+                renderCompanies();
+            });
+        });
+        document.getElementById('tracker-add-btn').addEventListener('click', () => {
+            const nameEl = document.getElementById('tracker-new-company');
+            const roleEl = document.getElementById('tracker-new-role');
+            const name = nameEl.value.trim();
+            if (!name) return;
+            companies.unshift({ id: 'c-' + Date.now(), name, role: roleEl.value.trim() || 'GenAI Engineer · Bengaluru', focus: 'Custom Target', status: 'Saved', url: '' });
+            nameEl.value = ''; roleEl.value = '';
+            saveCompanies(); renderCompanies(); showToast(`Added ${name} to company tracker`);
+        });
+        renderCompanies();
     </script>
 </body>
 </html>
