@@ -10,7 +10,7 @@ const requiredIds = [
   'readiness-text', 'readiness-bar', 'readiness-sub', 'skill-filters',
   'skill-search', 'skills-tbody', 'week-filters', 'week-search',
   'training-grid', 'export-btn', 'reset-btn', 'toast',
-  'theme-toggle', 'resume-input', 'analyze-resume-btn', 'resume-score',
+  'theme-toggle', 'resume-input', 'resume-file-input', 'resume-file-status', 'analyze-resume-btn', 'resume-score',
   'iq-filters', 'iq-search', 'iq-grid', 'gen-pace', 'gen-gaps',
   'gen-plan-output', 'tracker-filters', 'company-tracker-tbody', 'tracker-add-btn',
 ];
