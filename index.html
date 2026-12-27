@@ -804,9 +804,17 @@
 
         <section id="resume-checker">
             <h2 class="section-title"><span class="section-icon">📄</span> Resume Match Checker</h2>
-            <p class="section-subtitle">Paste your resume text to score keyword and stack alignment against Bengaluru GenAI Engineer JDs (Dec 2026 baseline).</p>
+            <p class="section-subtitle">Upload your resume (<code>.pdf</code>, <code>.docx</code>, <code>.txt</code>, <code>.md</code>) or paste text below to parse and score alignment against Bengaluru GenAI Engineer JDs.</p>
             <div class="coach-panel">
-                <textarea id="resume-input" class="coach-textarea" placeholder="Paste your resume summary, skills, and project bullets here..."></textarea>
+                <div id="resume-dropzone" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;padding:0.8rem 1rem;margin-bottom:0.75rem;border:1.5px dashed var(--border-hover);border-radius:var(--radius-sm);background:var(--bg-elevated);">
+                    <div>
+                        <strong style="font-size:0.86rem;color:var(--text);">Upload or Drop Resume File</strong>
+                        <div id="resume-file-status" style="font-size:0.76rem;color:var(--text-muted);margin-top:0.15rem;">Supports PDF, DOCX, TXT, MD — parsed 100% locally in your browser.</div>
+                    </div>
+                    <label for="resume-file-input" class="btn btn-ghost" style="cursor:pointer;margin:0;">Choose File (.pdf / .docx / .txt)</label>
+                    <input type="file" id="resume-file-input" accept=".pdf,.docx,.txt,.md,.rtf" style="display:none;">
+                </div>
+                <textarea id="resume-input" class="coach-textarea" placeholder="Parsed resume text appears here automatically (or paste manually)..."></textarea>
                 <div class="controls-bar" style="margin-top: 0.75rem; margin-bottom: 0;">
                     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
                         <button type="button" class="btn btn-primary" id="analyze-resume-btn">Analyze Resume</button>
@@ -1087,7 +1095,125 @@
         ];
 
         const resumeInput = document.getElementById('resume-input');
+        const resumeFileInput = document.getElementById('resume-file-input');
+        const resumeDropzone = document.getElementById('resume-dropzone');
+        const resumeFileStatus = document.getElementById('resume-file-status');
         let lastMissingGaps = [];
+
+        async function inflateBytes(bytes, format) {
+            if (typeof DecompressionStream === 'undefined') return null;
+            const out = [];
+            try {
+                const ds = new DecompressionStream(format);
+                const stream = new Blob([bytes]).stream().pipeThrough(ds);
+                const reader = stream.getReader();
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    if (value) out.push(value);
+                }
+            } catch {
+                if (!out.length) return null;
+            }
+            const total = out.reduce((a, b) => a + b.length, 0);
+            const merged = new Uint8Array(total);
+            let off = 0;
+            for (const c of out) { merged.set(c, off); off += c.length; }
+            return merged;
+        }
+
+        async function parseDocxBuffer(buf) {
+            const u8 = new Uint8Array(buf);
+            const dv = new DataView(buf);
+            const dec = new TextDecoder('utf-8', { fatal: false });
+            let i = 0;
+            while (i + 30 < u8.length) {
+                if (u8[i] === 0x50 && u8[i + 1] === 0x4b && u8[i + 2] === 0x03 && u8[i + 3] === 0x04) {
+                    const compMethod = dv.getUint16(i + 8, true);
+                    let compSize = dv.getUint32(i + 18, true);
+                    const nameLen = dv.getUint16(i + 26, true);
+                    const extraLen = dv.getUint16(i + 28, true);
+                    const name = dec.decode(u8.subarray(i + 30, i + 30 + nameLen));
+                    const start = i + 30 + nameLen + extraLen;
+                    if (!compSize) {
+                        let nextSig = u8.indexOf(0x50, start);
+                        while (nextSig !== -1 && !(u8[nextSig + 1] === 0x4b && (u8[nextSig + 2] === 0x03 || u8[nextSig + 2] === 0x01 || u8[nextSig + 2] === 0x07))) {
+                            nextSig = u8.indexOf(0x50, nextSig + 1);
+                        }
+                        compSize = nextSig > start ? nextSig - start : u8.length - start;
+                    }
+                    if (name === 'word/document.xml') {
+                        const raw = u8.subarray(start, start + compSize);
+                        const plain = compMethod === 0 ? raw : await inflateBytes(raw, 'deflate-raw');
+                        if (!plain) return '';
+                        const xml = dec.decode(plain);
+                        return xml.replace(/<\/w:p>/g, '\n').replace(/<w:tab[^>]*\/>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s+/g, '\n').trim();
+                    }
+                    i = start + compSize;
+                } else { i++; }
+            }
+            return '';
+        }
+
+        function extractPdfLiterals(rawText) {
+            const out = [];
+            const rx = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*(?:Tj|'|")|\[((?:[^[\]]*?))\]\s*TJ/g;
+            let m;
+            while ((m = rx.exec(rawText)) !== null) {
+                const seg = m[1] !== undefined ? m[1] : m[2].replace(/\)\s*-?\d+(?:\.\d+)?\s*\(/g, '');
+                const cleaned = seg.replace(/\\n/g, '\n').replace(/\\r/g, ' ').replace(/\\t/g, ' ').replace(/\\([()\\])/g, '$1').replace(/[^\x20-\x7E\n]/g, ' ');
+                if (cleaned.trim()) out.push(cleaned);
+            }
+            return out.join(' ').replace(/\s+/g, ' ').trim();
+        }
+
+        async function parsePdfBuffer(buf) {
+            const u8 = new Uint8Array(buf);
+            const latin = new TextDecoder('latin1').decode(u8);
+            const chunks = [extractPdfLiterals(latin)];
+            let pos = 0;
+            while ((pos = latin.indexOf('stream', pos)) !== -1) {
+                let sStart = pos + 6;
+                if (latin[sStart] === '\r' && latin[sStart + 1] === '\n') sStart += 2;
+                else if (latin[sStart] === '\n' || latin[sStart] === '\r') sStart += 1;
+                let sEnd = latin.indexOf('endstream', sStart);
+                if (sEnd === -1) break;
+                let trimmedEnd = sEnd;
+                while (trimmedEnd > sStart && (u8[trimmedEnd - 1] === 0x0a || u8[trimmedEnd - 1] === 0x0d)) trimmedEnd--;
+                const inflated = await inflateBytes(u8.subarray(sStart, trimmedEnd), 'deflate');
+                if (inflated) {
+                    const txt = extractPdfLiterals(new TextDecoder('latin1').decode(inflated));
+                    if (txt) chunks.push(txt);
+                }
+                pos = sEnd + 9;
+            }
+            return chunks.filter(Boolean).join('\n').trim();
+        }
+
+        async function handleResumeFile(file) {
+            if (!file) return;
+            const ext = (file.name.split('.').pop() || '').toLowerCase();
+            resumeFileStatus.textContent = `Parsing ${file.name}...`;
+            let text = '';
+            try {
+                if (ext === 'docx') text = await parseDocxBuffer(await file.arrayBuffer());
+                else if (ext === 'pdf') text = await parsePdfBuffer(await file.arrayBuffer());
+                else text = await file.text();
+            } catch { text = ''; }
+            if (!text || text.trim().length < 10) {
+                resumeFileStatus.textContent = `Could not extract selectable text from ${file.name} (if scanned image PDF, paste text below).`;
+                showToast('No extractable text found in file');
+                return;
+            }
+            resumeInput.value = text.trim();
+            resumeFileStatus.textContent = `Parsed ${file.name} (${text.trim().length} chars) — scored below.`;
+            analyzeResume();
+            showToast(`Parsed & scored ${file.name}`);
+        }
+        resumeFileInput.addEventListener('change', (e) => handleResumeFile(e.target.files?.[0]));
+        ['dragenter', 'dragover'].forEach((ev) => resumeDropzone.addEventListener(ev, (e) => { e.preventDefault(); resumeDropzone.style.borderColor = 'var(--primary)'; }));
+        ['dragleave', 'drop'].forEach((ev) => resumeDropzone.addEventListener(ev, (e) => { e.preventDefault(); resumeDropzone.style.borderColor = 'var(--border-hover)'; }));
+        resumeDropzone.addEventListener('drop', (e) => handleResumeFile(e.dataTransfer?.files?.[0]));
         function analyzeResume() {
             const text = (resumeInput.value || '').trim();
             if (!text) {
